@@ -3,7 +3,7 @@
   --ink: #1a1a1a;
   --card: #def2ff;
   --frame: #0a1018;
-  --grid: rgba(0, 78, 120, 0.07);
+  --link: #0088ff;
   --content: 577px;
 }
 
@@ -14,10 +14,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 130px; }
 body {
   margin: 0;
   background-color: #fff;
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 75px 80px;
   color: var(--ink);
   font-family: Figtree, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -75,10 +71,17 @@ a { color: inherit; text-decoration: none; }
 .nav-links a:hover { opacity: 0.6; }
 .nav-links .icon { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; }
 
-/* Hero (Figma "Homepage – Desktop": left-aligned in the 610px column) */
+/* Homepage (Figma "Homepage – Desktop"): a 1024px column with the name in the nav */
+.home .nav-wrap { top: 24px; padding: 0 24px; }
+.home .nav { max-width: 1024px; }
+.home .nav-avatar { display: flex; align-items: center; gap: 16px; border-radius: 32px; }
+.nav-name { font-family: Inter, sans-serif; font-size: 24px; line-height: 1.2; color: #000; white-space: nowrap; }
+.home main { max-width: 1072px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero */
 .hero {
   max-width: 610px;
-  margin: 88px auto 0;
+  margin-top: 64px;
   padding: 0 24px;
 }
 
@@ -98,35 +101,98 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink);
 }
 
-/* Projects */
+.hero p a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.hero p a:hover { text-decoration-thickness: 2px; }
+
+/* Projects: a deck of cards. deck.js rotates data-pos (0 = front) when "next project" is pressed */
 .projects {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  max-width: 610px;
-  margin: 32px auto 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 562fr) minmax(0, 400fr);
+  gap: 62px;
+  align-items: start;
+  margin: 64px 0;
+}
+
+.deck {
+  position: relative;
+  isolation: isolate; /* keeps the cards' z-index below the sticky nav */
+  aspect-ratio: 562 / 552; /* 400px card + two 76px peeks */
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: 33px;
-  padding: 24px;
-  background: transparent;
-  border-radius: 28px;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  border-radius: 16px;
 }
+/* 19% of a card's own height = the 76px step in Figma, so the peeks scale with it */
+.card[data-pos="0"] { z-index: 30; }
+.card[data-pos="1"] { z-index: 20; transform: translateY(19%); }
+.card[data-pos="2"] { z-index: 10; transform: translateY(38%); }
 
-/* Only devices that can hover get the hover state, so taps on phones don't leave a card highlighted */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #d9d9d9;
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.card[data-pos="0"]::after { opacity: 0; }
+.card[data-pos="2"]::after { transition-delay: 0.55s; } /* stays clear until the next card has covered it */
+
+/* Only devices that can hover get the hover state, so taps on phones don't leave it stuck on */
 @media (hover: hover) {
-  .card:hover { background: var(--card); transform: translateY(-4px); }
-  .card:hover .shot { box-shadow: 0 20px 40px rgba(0, 45, 70, 0.24); }
+  .card[data-pos="0"]:hover .shot { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0, 45, 70, 0.3); }
+  .card[data-pos="1"]:hover::after, .card[data-pos="2"]:hover::after { opacity: 0.6; }
 }
-.card:focus-visible { background: var(--card); transform: translateY(-4px); outline: 2px solid var(--blue); outline-offset: 4px; }
+.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 
-.card-text { display: flex; flex-direction: column; gap: 4px; }
+.deck-next {
+  position: absolute;
+  z-index: 40;
+  top: 68.84%; /* 380 / 552: straddles the front card's bottom edge */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 12px;
+  border: 2px solid #d9d9d9;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 4px 4px -1px rgba(12, 12, 13, 0.1), 0 4px 4px -1px rgba(12, 12, 13, 0.05);
+  font: 700 20px/1.2 Figtree, sans-serif;
+  color: var(--link);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.deck-next img { transition: transform 0.2s ease; }
+.deck-next:hover { border-color: var(--link); }
+.deck-next:hover img { transform: translateY(2px); }
+.deck-next:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-.card h2 {
+/* All three descriptions share one grid cell, so swapping them never moves the page */
+.deck-info { display: grid; }
+.info {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.2s ease, transform 0s 0.2s, visibility 0s 0.2s;
+}
+.info.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease 0.2s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, visibility 0s 0.2s;
+}
+
+.info h2 {
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
@@ -134,12 +200,29 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.2;
   color: var(--blue);
 }
+.info h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.card p {
-  margin: 0;
+.info p {
+  margin: 4px 0 16px;
   font-size: 20px;
   line-height: 1.2;
-  color: var(--ink);
+  color: #757575;
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(12, 12, 13, 0.05);
+  font-size: 16px;
+  line-height: 1.2;
+  color: #8e8e93;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::after, .shot, .info, .info.is-active, .deck-next img { transition: none; }
 }
 
 /* Project artwork: a 562 x 400 frame; every layer is positioned in % so it scales with the card */
@@ -149,7 +232,7 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   border-radius: 16px;
   box-shadow: 0 16px 32px rgba(0, 45, 70, 0.18);
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 .shot > img, .shot > span { position: absolute; display: block; }
 .shot img { max-width: none; }
@@ -167,28 +250,38 @@ a { color: inherit; text-decoration: none; }
 .s-ontario-phone { left: 69.4%; top: 56.5%; width: 19.12%; padding: 1.07%; border-radius: 12px; background: #000; }
 .s-ontario-phone img { display: block; width: 100%; height: auto; aspect-ratio: 95.46 / 202.5; object-fit: cover; border-radius: 6px; }
 
-.shot--iconnected { background: #dee8d6; }
-.s-ic-logo { left: 50%; top: 8%; width: 33.45%; height: 9.5%; transform: translateX(-50%); object-fit: cover; }
+.shot--iconnected { background: #00721d; }
+.s-ic-logo { left: 50%; top: 8%; width: 34.16%; height: 6.5%; transform: translateX(-50%); object-fit: cover; }
 .s-ic-display { left: 11.57%; top: 24.5%; width: 76.87%; height: 89.5%; overflow: hidden; }
 .s-ic-display img { position: absolute; left: -2.02%; top: 0; width: 101.96%; height: 100%; }
 .s-ic-bezel { left: 13.29%; right: 13.49%; top: 26.96%; bottom: 14.52%; border: 10px solid #000; border-radius: 1px; background: #000; }
 .s-ic-screen { left: 12.87%; top: 27.04%; width: 73.93%; height: 58.43%; overflow: hidden; }
 .s-ic-screen img { position: absolute; left: 0; top: 0; width: 100%; height: 109.46%; }
 
-@media (max-width: 640px) {
-  .projects { margin: 16px 16px 48px; gap: 16px; }
-  .card { gap: 20px; padding: 16px; }
-  .hero { padding: 0 32px; margin-top: 48px; }
+/* Tablets and phones: the description sits under the deck */
+@media (max-width: 820px) {
+  .projects { grid-template-columns: minmax(0, 562px); gap: 32px; margin: 40px 0 64px; }
 }
 
 @media (max-width: 600px) {
+  .home .nav-wrap { top: 16px; padding: 0 16px; }
+  .home main { padding: 0 16px; }
   .nav { padding: 10px 16px; }
   .nav-avatar img { width: 52px; height: 52px; }
+  .nav-name { display: none; }
+  .hero { margin-top: 48px; padding: 0 16px; }
   .hero h1 { font-size: 28px; }
   .hero p { font-size: 18px; }
-  .card h2 { font-size: 21px; }
-  .card p { font-size: 18px; }
-  .shot { border-radius: 12px; }
+  .projects { margin-top: 32px; gap: 24px; }
+  .deck-next { font-size: 18px; }
+  .info { padding: 0 16px; }
+  .info h2 { font-size: 22px; }
+  .info p { font-size: 18px; }
+  .card, .shot { border-radius: 12px; }
   .s-ontario-phone { border-radius: 8px; }
   .s-ic-bezel { border-width: 6px; }
+}
+
+@media (max-width: 350px) {
+  .nav-links { gap: 12px; font-size: 15px; }
 }
