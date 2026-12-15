@@ -81,8 +81,7 @@ a { color: inherit; text-decoration: none; }
 /* Hero */
 .hero {
   max-width: 610px;
-  margin-top: 64px;
-  padding: 0 24px;
+  margin-top: 88px;
 }
 
 .hero h1 {
@@ -101,6 +100,8 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink);
 }
 
+.hero p + p { margin-top: 16px; }
+.hero strong { font-weight: 700; color: #1080a6; }
 .hero p a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .hero p a:hover { text-decoration-thickness: 2px; }
 
@@ -109,7 +110,7 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  margin: 64px 0;
+  margin: 64px 0 80px;
 }
 
 .card { position: relative; display: block; border-radius: 16px; color: #1e1e1e; }
@@ -197,7 +198,7 @@ a { color: inherit; text-decoration: none; }
 
 .art--ontario { background: #1a1a1a; }
 .a-ontario-bar { inset: 0 0 auto; height: 24.21%; background: #404040; }
-.a-ontario-logo { left: 30.4%; top: 3.5%; width: 35.2%; height: 17.5%; }
+.a-ontario-logo { left: calc(50% + 0.2px); top: 3.5%; width: 39.28%; height: 17.5%; transform: translateX(-50%); }
 .a-ontario-graphic { left: 86.8%; top: 0; width: 13.6%; height: 15.01%; }
 .a-ontario-ies { left: 6%; top: 35.84%; width: 76.68%; height: 68.47%; object-fit: cover; }
 .a-ontario-phone { left: 72.4%; top: 54.72%; width: 21.49%; padding: 1.2%; border-radius: 12px; background: #000; }
@@ -211,27 +212,94 @@ a { color: inherit; text-decoration: none; }
 .a-ic-screen { left: 7.2%; top: 26.88%; width: 86.6%; height: 58.84%; overflow: hidden; }
 .a-ic-screen img { position: absolute; left: 0; top: 0; width: 100%; height: 109.46%; }
 
-/* Experience */
-.experience { margin: 0 0 64px; padding: 0 24px; }
-.experience h2 {
+/* Experience: wrapping pills */
+.experience h2, .events h2 {
   margin: 0;
-  padding: 0 16px;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   font-size: 24px;
   line-height: 1.2;
   color: #000;
 }
-.experience ul { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
-.experience li { display: flex; align-items: center; gap: 16px; padding: 16px; }
-.exp-logo { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; }
+.experience h2 { padding: 0 16px; }
+.experience ul { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 80px; padding: 0; list-style: none; }
+.experience li { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 48px; background: #f2f2f7; }
+.exp-logo { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
 .exp-logo img { display: block; }
+.exp-logo > img[width="40"] { width: 40px; height: 40px; }
+.exp-logo > img[height="23"] { width: 40px; height: auto; }
 .exp-logo--mobcoder { overflow: hidden; }
 .exp-logo--mobcoder img { position: absolute; left: -32.41%; top: -32.41%; width: 164.81%; height: 164.81%; }
-.exp-logo--ifa img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); }
-.experience h3 { margin: 0; font-size: 20px; font-weight: 400; line-height: 1.2; color: var(--ink); }
-.experience h3 b { font-weight: 700; }
-.experience p { margin: 8px 0 0; font-family: Lato, Figtree, sans-serif; font-size: 18px; line-height: 1.2; color: #757575; }
+.exp-logo--ifa img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 1.25px 6.25px rgba(0, 0, 0, 0.1); }
+.experience li p { margin: 0; font-size: 20px; line-height: 1.2; color: var(--ink); }
+.experience li b { display: block; font-weight: 700; }
+.experience li span { display: block; color: #757575; }
+
+/* Events: fanned photo stacks; photos.js turns them with the arrows */
+.events { margin-bottom: 64px; }
+.events h2 { text-align: center; }
+.events-row { display: flex; justify-content: space-between; gap: 48px 24px; margin-top: 80px; }
+.stack { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 456px; max-width: 100%; }
+.stack-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 456 / 285;
+  container-type: inline-size;
+}
+.photo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 47.4cqw;
+  margin: 0;
+  padding: 1.75cqw;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background: #f2f2f7;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  cursor: pointer;
+}
+.photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.photo[data-pos="center"] { z-index: 3; transform: translateX(-50%); cursor: default; }
+.photo[data-pos="left"] { z-index: 2; transform: translate(calc(-50% - 21cqw), 9cqw) rotate(-15deg); }
+.photo[data-pos="right"] { z-index: 2; transform: translate(calc(-50% + 21cqw), 9cqw) rotate(15deg); }
+.photo[data-pos="back"] { z-index: 1; transform: translate(-50%, 5cqw) scale(0.85); opacity: 0; pointer-events: none; }
+
+.stack-btn {
+  position: absolute;
+  z-index: 4;
+  top: 20.4cqw;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #d9d9d9;
+  border-radius: 50%;
+  background: #fff url("assets/home/events/chevron.svg") center / 8px 16px no-repeat;
+  box-shadow: 0 4px 4px -1px rgba(12, 12, 13, 0.1), 0 4px 4px -1px rgba(12, 12, 13, 0.05);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.stack-btn--prev { transform: translateX(calc(-50% - 27.4cqw)) scaleX(-1); }
+.stack-btn--next { transform: translateX(calc(-50% + 27.4cqw)); }
+.stack-btn:hover { border-color: #8e8e93; }
+.stack-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.stack-link {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.stack-link:hover { text-decoration-thickness: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .photo { transition: none; } }
+
+@media (max-width: 1000px) {
+  .events-row { flex-direction: column; align-items: center; }
+}
 
 /* Tablets and phones: one card per row */
 @media (max-width: 760px) {
@@ -244,7 +312,7 @@ a { color: inherit; text-decoration: none; }
   .nav { padding: 10px 16px; }
   .nav-avatar img { width: 52px; height: 52px; }
   .nav-name { display: none; }
-  .hero { margin-top: 48px; padding: 0 16px; }
+  .hero { margin-top: 56px; }
   .hero h1 { font-size: 28px; }
   .hero p { font-size: 18px; }
   .projects { margin-top: 32px; }
@@ -253,15 +321,11 @@ a { color: inherit; text-decoration: none; }
   .card, .art { border-radius: 12px; }
   .a-ontario-phone { border-radius: 8px; }
   .a-ic-bezel { border-width: 6px; }
-  .experience { padding: 0; }
-  .experience h2 { padding: 0 16px; }
-  .experience li { align-items: flex-start; gap: 12px; padding: 12px 16px; }
-  .exp-logo { width: 48px; height: 48px; }
-  .exp-logo--ifa img { width: 48px; height: 48px; border-radius: 12px; }
-  .exp-logo > img[width="64"] { width: 48px; height: 48px; }
-  .exp-logo > img[height="37"] { width: 48px; height: auto; }
-  .experience h3 { font-size: 18px; }
-  .experience p { margin-top: 6px; font-size: 16px; }
+  .experience ul { gap: 12px; margin-bottom: 64px; }
+  .experience li { gap: 12px; padding: 12px 18px 12px 14px; }
+  .experience li p { font-size: 17px; }
+  .events-row { margin-top: 40px; }
+  .events h2 { font-size: 22px; }
 }
 
 @media (max-width: 350px) {
