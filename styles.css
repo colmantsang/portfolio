@@ -136,12 +136,47 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22)) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
   transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: auto;
+  cursor: pointer;
   user-select: none;
 }
 @media (hover: hover) {
   .sticker:hover { z-index: 1; }
   .sticker img:hover { scale: 1.08; rotate: calc(var(--tilt, 0deg) + 4deg); }
 }
+/* The label above a hovered sticker (stickers.js places it) */
+.sticker-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(20, 33, 61, 0.24);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.sticker-tip::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + var(--arrow, 0px));
+  bottom: -4px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 2px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.sticker-tip.is-below::after { bottom: auto; top: -4px; }
+.sticker-tip.is-on { opacity: 1; transform: none; }
 @keyframes sticker-sway {
   from { transform: translateY(-3px) rotate(-1.6deg); }
   to { transform: translateY(3px) rotate(1.6deg); }
@@ -189,7 +224,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sticker { animation: none; translate: none; }
-  .sticker img { transition: none; }
+  .sticker img, .sticker-tip { transition: none; }
 }
 
 /* Projects: a 2 x 2 grid. On devices that can hover, the spec sits over a blurred card */
