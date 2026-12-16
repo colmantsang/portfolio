@@ -177,15 +177,15 @@ a { color: inherit; text-decoration: none; }
   .sticker--goggles, .sticker--codex, .sticker--putter, .sticker--golf-ball, .sticker--jira { right: calc(var(--margin) / 2 - var(--w) * var(--u) / 2 + var(--dx, 0) * var(--u)); }
 
   /* --y starts level with the Ontario and iConnectED cards */
-  .sticker--racket { --w: 88; --y: 850px; left: min(var(--margin) / 2 - 44 * var(--u), var(--margin) - 115 * var(--u)); }
-  .sticker--figma { --w: 64; --y: 1120px; --dx: 24; }
-  .sticker--skis { margin: 0; --w: 40; --y: 1260px; --dx: -14; }
-  .sticker--claude { --w: 66; --y: 1640px; --dx: 14; }
-  .sticker--goggles { --w: 150; --y: 860px; }
-  .sticker--codex { --w: 68; --y: 1030px; --dx: 24; }
-  .sticker--putter { --w: 120; --y: 1180px; --dx: -10; }
-  .sticker--golf-ball { --w: 72; --y: 1400px; --dx: 18; }
-  .sticker--jira { --w: 62; --y: 1600px; --dx: -20; }
+  .sticker--racket { --w: 88; --y: 826px; left: min(var(--margin) / 2 - 44 * var(--u), var(--margin) - 115 * var(--u)); }
+  .sticker--figma { --w: 64; --y: 1096px; --dx: 24; }
+  .sticker--skis { margin: 0; --w: 40; --y: 1236px; --dx: -14; }
+  .sticker--claude { --w: 66; --y: 1616px; --dx: 14; }
+  .sticker--goggles { --w: 150; --y: 836px; }
+  .sticker--codex { --w: 68; --y: 1006px; --dx: 24; }
+  .sticker--putter { --w: 120; --y: 1156px; --dx: -10; }
+  .sticker--golf-ball { --w: 72; --y: 1376px; --dx: 18; }
+  .sticker--jira { --w: 62; --y: 1576px; --dx: -20; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sticker { animation: none; translate: none; }
