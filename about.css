@@ -102,9 +102,9 @@ html.about-open { overflow: hidden; }
 .about-contact dt { color: var(--ink); }
 .about-contact dd { margin: 0; text-align: right; color: var(--muted); }
 .about-contact a { transition: color 0.2s; }
-.about-contact a:hover { color: var(--blue); }
+.about-contact a:hover { color: var(--navy); }
 .about .underline { text-decoration: underline; text-underline-offset: 3px; }
-.about .accent { color: var(--blue); font-weight: 600; }
+.about .accent { color: var(--navy); font-weight: 600; }
 .about .accent:hover { text-decoration: underline; }
 
 .about-bio p {
@@ -114,7 +114,7 @@ html.about-open { overflow: hidden; }
 }
 .about-bio p:last-child { margin-bottom: 0; }
 .about-bio strong { font-weight: 700; }
-.about-bio a:hover { color: var(--blue); }
+.about-bio a:hover { color: var(--navy); }
 
 /* Overlapping photo strip, clipped by the bottom of the panel (positions from the Figma frame, 622 x 224) */
 .about-collage {

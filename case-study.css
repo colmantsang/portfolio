@@ -23,7 +23,7 @@
   font-weight: 700;
   font-size: 32px;
   line-height: 1.2;
-  color: var(--blue);
+  color: var(--navy);
 }
 
 /* Quick summary */
@@ -53,7 +53,7 @@
 .cs-summary dt {
   font-weight: 700;
   font-size: 20px;
-  color: var(--blue);
+  color: var(--navy);
 }
 
 .cs-summary dd {
@@ -117,7 +117,7 @@
   font-weight: 400;
   font-size: 40px;
   line-height: 1.2;
-  color: var(--blue);
+  color: var(--navy);
 }
 
 .cs-research h2 strong { font-weight: 700; }
@@ -226,7 +226,7 @@ body.plain { background-image: none; }
   font-weight: 700;
   font-size: 32px;
   line-height: 1.2;
-  color: var(--blue);
+  color: var(--navy);
 }
 .cs-text p { margin: 16px 0 0; font-size: 20px; line-height: 1.4; }
 
@@ -257,7 +257,7 @@ body.plain { background-image: none; }
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   font-size: 20px;
-  color: var(--blue);
+  color: var(--navy);
 }
 
 /* Before / after comparisons */
@@ -274,7 +274,7 @@ body.plain { background-image: none; }
 .compare .features { margin-top: 16px; }
 .compare .feature img { aspect-ratio: 728 / 410; object-fit: cover; object-position: top left; }
 .feature--after { background: #fff; box-shadow: inset 0 0 0 2px var(--gold); }
-.feature--after figcaption { color: var(--blue); font-weight: 600; }
+.feature--after figcaption { color: var(--navy); font-weight: 600; }
 
 @media (max-width: 760px) {
   .cs-hero .lead { font-size: 19px; }
@@ -306,10 +306,10 @@ body.plain { background-image: none; }
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
-.cs-tabs button:hover { color: var(--blue); }
+.cs-tabs button:hover { color: var(--navy); }
 .cs-tabs button[aria-selected="true"] {
   background: #fff;
-  color: var(--blue);
+  color: var(--navy);
   box-shadow: 0 4px 14px rgba(20, 33, 61, 0.12);
 }
 .cs-tabs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
@@ -355,7 +355,7 @@ body.plain { background-image: none; }
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   font-size: 20px;
-  color: var(--blue);
+  color: var(--navy);
 }
 .info-card p, .info-card ul { margin: 10px 0 0; font-size: 18px; line-height: 1.4; }
 .info-card ul { padding-left: 20px; display: grid; gap: 6px; }
@@ -426,7 +426,7 @@ body.plain { background-image: none; }
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   font-size: 26px;
-  color: var(--blue);
+  color: var(--navy);
 }
 .notes ul { margin: 16px 0 0; padding-left: 22px; display: grid; gap: 14px; font-size: 19px; line-height: 1.4; }
 
@@ -590,7 +590,7 @@ html.lightbox-open { overflow: hidden; }
 .feature--wide .ph, .feature--wide img { aspect-ratio: 16 / 7; }
 
 /* Section kicker reused for Problem / Action / Results */
-.cs-text .eyebrow, .cs-research .eyebrow { margin-bottom: 10px; color: var(--blue); }
+.cs-text .eyebrow, .cs-research .eyebrow { margin-bottom: 10px; color: var(--navy); }
 
 /* Process strip: four steps */
 .cards-4 {
@@ -601,7 +601,7 @@ html.lightbox-open { overflow: hidden; }
   margin: 32px auto 0;
   padding: 0 24px;
 }
-.step-num { display: block; margin-bottom: 12px; font-family: "Space Grotesk", sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: var(--blue); opacity: 0.6; }
+.step-num { display: block; margin-bottom: 12px; font-family: "Space Grotesk", sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: var(--navy); opacity: 0.6; }
 .cards-4 .info-card p { font-size: 17px; }
 
 /* Finding → decision → feature rows */
@@ -616,9 +616,9 @@ html.lightbox-open { overflow: hidden; }
   border-radius: 24px;
   background: #fff;
 }
-.fdf-num { font-family: "Space Grotesk", sans-serif; font-size: 40px; line-height: 1; font-weight: 700; color: var(--blue); }
+.fdf-num { font-family: "Space Grotesk", sans-serif; font-size: 40px; line-height: 1; font-weight: 700; color: var(--navy); }
 .fdf-label { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.fdf-head h3 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 22px; line-height: 1.3; color: var(--blue); }
+.fdf-head h3 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 22px; line-height: 1.3; color: var(--navy); }
 .fdf-head p:not(.fdf-label) { margin: 0; font-size: 18px; line-height: 1.45; }
 .fdf .features { margin-top: 16px; padding: 0; }
 
@@ -632,7 +632,7 @@ html.lightbox-open { overflow: hidden; }
   padding: 0 24px;
 }
 .stat { padding: 28px; border-radius: 20px; background: var(--surface); }
-.stat b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 44px; line-height: 1.1; font-weight: 700; color: var(--blue); }
+.stat b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 44px; line-height: 1.1; font-weight: 700; color: var(--navy); }
 .stat > span { display: block; margin-top: 10px; font-size: 17px; line-height: 1.35; color: var(--ink); }
 .quote {
   max-width: 848px;
@@ -646,7 +646,7 @@ html.lightbox-open { overflow: hidden; }
   border-radius: 0 20px 20px 0;
   background: var(--surface);
 }
-.quote p { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 24px; line-height: 1.35; color: var(--blue); }
+.quote p { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 24px; line-height: 1.35; color: var(--navy); }
 .quote footer { margin-top: 14px; font-size: 16px; color: var(--muted); }
 
 @media (max-width: 960px) {
@@ -715,7 +715,7 @@ html:not(.draft) .note { display: none !important; }
 }
 .note b { display: block; }
 
-.cs-text p a:not(.cta) { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.cs-text p a:not(.cta) { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Project facts under the headline */
 .facts { max-width: 848px; margin: 32px auto 0; padding: 0 24px; }
@@ -761,7 +761,7 @@ html:not(.draft) .note { display: none !important; }
 .decisions { max-width: 848px; margin: 24px auto 0; padding: 0 24px; }
 .decision { padding: 32px 0; border-top: 1px solid var(--line); }
 .decision:last-child { border-bottom: 1px solid var(--line); }
-.decision h3 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 24px; line-height: 1.25; color: var(--blue); }
+.decision h3 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 24px; line-height: 1.25; color: var(--navy); }
 .decision dl { display: grid; gap: 14px; margin: 18px 0 0; }
 .decision dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
 .decision dt { font-size: 17px; font-weight: 700; line-height: 1.5; }
@@ -779,7 +779,7 @@ html:not(.draft) .note { display: none !important; }
   gap: 24px;
   padding: 28px 0;
   border-top: 1px solid var(--line);
-  color: var(--blue);
+  color: var(--navy);
 }
 .next-project small { display: block; margin-bottom: 4px; font-size: 16px; color: var(--muted); }
 .next-project b { font-family: "Space Grotesk", sans-serif; font-size: 26px; line-height: 1.25; }

@@ -27,7 +27,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--line);
-  color: var(--blue);
+  color: var(--navy);
   font-size: 14px;
   font-weight: 600;
 }
@@ -783,7 +783,7 @@ td.c-id { font-variant-numeric: tabular-nums; }
 .sl-filter .sd-count { margin-left: 2px; }
 
 /* ---------- "Open larger": the live demo moves into a dialog and back, keeping its state ---------- */
-.demo-open { margin-left: auto; padding: 8px 16px; border: 1px solid #cfcfcf; border-radius: 999px; background: #fff; color: var(--blue); font: 600 16px Figtree, sans-serif; cursor: pointer; }
+.demo-open { margin-left: auto; padding: 8px 16px; border: 1px solid #cfcfcf; border-radius: 999px; background: #fff; color: var(--navy); font: 600 16px Figtree, sans-serif; cursor: pointer; }
 .demo-open:hover { border-color: var(--navy); }
 .demo-open:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .demo-dialog { width: min(1440px, 100vw - 48px, (100vh - 96px) * 1.6); max-width: none; max-height: none; padding: 0; border: 0; background: none; overflow: visible; }

@@ -1,13 +1,11 @@
 :root {
-  --blue: #004e78;
   --ink: #1a1a1a;
-  /* Theme: black, navy, gold, grey, white. --blue, --ink and --link are text colours only. */
+  /* Theme: black, navy, gold, grey, white. */
   --navy: #14213d;
   --gold: #fca311;
   --line: #e5e5e5;
   --surface: #f2f2f2; /* --line at half strength, for large panels */
   --frame: #0a1018;
-  --link: #0088ff;
   --content: 577px;
 }
 
@@ -108,8 +106,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero p + p { margin-top: 16px; }
-.hero strong { font-weight: 700; color: #1080a6; }
-.hero p a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.hero strong { font-weight: 700; color: var(--navy); }
+.hero p a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
 .hero p a:hover { text-decoration-thickness: 2px; }
 
 /* Projects: a 2 x 2 grid. On devices that can hover, the spec sits over a blurred card */
@@ -314,7 +312,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 700;
   font-size: 16px;
   line-height: 1.2;
-  color: var(--link);
+  color: var(--navy);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
