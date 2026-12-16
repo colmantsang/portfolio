@@ -1,7 +1,11 @@
 :root {
   --blue: #004e78;
   --ink: #1a1a1a;
-  --card: #def2ff;
+  /* Theme: black, navy, gold, grey, white. --blue, --ink and --link are text colours only. */
+  --navy: #14213d;
+  --gold: #fca311;
+  --line: #e5e5e5;
+  --surface: #f2f2f2; /* --line at half strength, for large panels */
   --frame: #0a1018;
   --link: #0088ff;
   --content: 577px;
@@ -40,10 +44,11 @@ a { color: inherit; text-decoration: none; }
   padding: 12px 24px;
   background: rgba(255, 255, 255, 0.94);
   border-radius: 22px;
-  box-shadow: 0 10px 28px rgba(0, 45, 70, 0.12);
+  box-shadow: 0 10px 28px rgba(20, 33, 61, 0.12);
 }
 
 .nav-avatar { display: block; border-radius: 50%; }
+.nav-avatar img { border: 2px solid var(--gold); background: #fff; }
 .nav-avatar img {
   display: block;
   width: 64px;
@@ -54,7 +59,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-avatar:hover img,
 .nav-avatar:focus-visible img { transform: scale(1.1) rotate(20deg); }
-.nav-avatar:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.nav-avatar:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .nav-avatar img { transition: none; } }
 
 .nav-links {
@@ -69,6 +74,8 @@ a { color: inherit; text-decoration: none; }
 
 .nav-links a { transition: opacity 0.2s; }
 .nav-links a:hover { opacity: 0.6; }
+.nav-links a:not(.icon) { text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color 0.2s; }
+.nav-links a:not(.icon):hover { opacity: 1; text-decoration-color: var(--gold); }
 .nav-links .icon { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; }
 
 /* Homepage (Figma "Homepage – Desktop"): a 1024px column with the name in the nav */
@@ -114,7 +121,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .card { position: relative; display: block; border-radius: 16px; color: #1e1e1e; }
-.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.card:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 
 /* Card artwork: a 500 x 413 frame; every layer is positioned in % so it scales with the card */
 .art {
@@ -122,7 +129,7 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 500 / 413;
   overflow: hidden;
   border-radius: 16px;
-  box-shadow: 0 16px 32px rgba(0, 45, 70, 0.18);
+  box-shadow: 0 16px 32px rgba(20, 33, 61, 0.18);
   isolation: isolate;
 }
 .art > * { position: absolute; display: block; transition: filter 0.3s ease; }
@@ -132,7 +139,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: #d9d9d9;
+  background: var(--line);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -149,7 +156,7 @@ a { color: inherit; text-decoration: none; }
 .chip {
   display: inline-block;
   padding: 6px 10px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--line);
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 1px 4px rgba(12, 12, 13, 0.05);
@@ -160,6 +167,8 @@ a { color: inherit; text-decoration: none; }
 
 /* Hover-capable devices: spec hidden until hover or keyboard focus */
 @media (hover: hover) {
+  .card::after { content: ""; position: absolute; inset: -4px; border: 2px solid var(--gold); border-radius: 20px; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+  .card:hover::after { opacity: 1; }
   .spec {
     position: absolute;
     z-index: 6;
@@ -222,7 +231,7 @@ a { color: inherit; text-decoration: none; }
 }
 .experience h2 { padding: 0 16px; }
 .experience ul { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 80px; padding: 0; list-style: none; }
-.experience li { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 48px; background: #f2f2f7; }
+.experience li { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 48px; background: #fff; }
 .exp-logo { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
 .exp-logo img { display: block; }
 .exp-logo > img[width="40"] { width: 40px; height: 40px; }
@@ -252,9 +261,10 @@ a { color: inherit; text-decoration: none; }
   width: 47.4cqw;
   margin: 0;
   padding: 1.75cqw;
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #f2f2f7;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 33, 61, 0.1);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
   cursor: pointer;
 }
@@ -265,7 +275,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: #d9d9d9;
+  background: var(--line);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
@@ -286,18 +296,18 @@ a { color: inherit; text-decoration: none; }
   left: 50%;
   width: 40px;
   height: 40px;
-  border: 2px solid #d9d9d9;
+  border: 2px solid #fff;
   border-radius: 50%;
-  background: #fff url("assets/home/events/chevron.svg") center / 8px 16px no-repeat;
+  background: var(--navy) url("assets/home/events/chevron.svg") center / 8px 16px no-repeat;
   box-shadow: 0 4px 4px -1px rgba(12, 12, 13, 0.1), 0 4px 4px -1px rgba(12, 12, 13, 0.05);
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
 }
 /* Button centres sit just inside the front photo's edges, so they overlap it */
 .stack-btn--prev { transform: translateX(calc(-50% - 21.5cqw)) scaleX(-1); }
 .stack-btn--next { transform: translateX(calc(-50% + 21.5cqw)); }
-.stack-btn:hover { border-color: #8e8e93; }
-.stack-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.stack-btn:hover { background-color: #000; }
+.stack-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
 .stack-link {
   font-family: "Space Grotesk", sans-serif;

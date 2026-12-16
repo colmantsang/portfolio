@@ -43,30 +43,23 @@
       const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
       mark(atEnd ? parts.at(-1) : parts.filter(p => p.getBoundingClientRect().top <= line).at(-1) || parts[0]);
     };
-    const fit = () => {
-      menu.classList.remove('is-tight');
-      menu.classList.toggle('is-tight', menu.scrollHeight > menu.clientHeight + 1);
-    };
     const build = () => {
       // sections hidden on the published site (unfilled) or in the other Ontario tab have no height
       parts = [...document.querySelectorAll('.part')].filter(p => p.offsetHeight);
       current = null;
       menu.replaceChildren(...parts.map(p => {
-        const a = document.createElement('a'), label = document.createElement('b'), sub = document.createElement('span');
+        const a = document.createElement('a');
         a.href = '#' + p.id;
-        label.textContent = p.dataset.label;
-        sub.textContent = p.dataset.sub;
-        a.append(label, sub);
+        a.textContent = p.dataset.label;
         // go straight to the chosen item instead of flicking through the ones scrolled past
         a.addEventListener('click', () => { mark(p); held = Date.now() + 1200; });
         return a;
       }));
       spy();
-      fit();
     };
     addEventListener('scroll', spy, { passive: true });
     addEventListener('scrollend', () => { held = 0; });
-    addEventListener('resize', () => { fit(); spy(); });
+    addEventListener('resize', spy);
     document.addEventListener('sections-changed', build);
     build();
 
