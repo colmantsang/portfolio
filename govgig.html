@@ -47,69 +47,45 @@
   </aside>
 
   <main class="cs">
+    <!-- ============ OPENING: outcome, facts, the product itself ============ -->
     <div class="part" id="overview" data-label="Overview">
     <section class="cs-hero">
       <p class="eyebrow">Mobcoder x GovGig · Lead Product Designer</p>
       <h1>A digital war chest for contractors with high demand workloads</h1>
+      <p class="lead">GovGig brings federal construction work onto one platform, from bid to delivery. I led product design and a team of two designers.</p>
     </section>
 
     <section class="facts" aria-label="Project facts">
       <dl>
         <div data-block><dt>Role</dt><dd>Lead Product Designer</dd></div>
         <div data-block><dt>Timeline</dt><dd>Jan 2025 – Present</dd></div>
-        <div data-block><dt>Team</dt><dd>Led 2 designers</dd></div>
         <div data-block><dt>Platform</dt><dd>Web app</dd></div>
         <div data-block><dt>Status</dt><dd>Seed stage</dd></div>
       </dl>
     </section>
 
-    <section class="ticker" aria-label="GovGig screens">
-      <div class="ticker-track">
-        <!-- The set is listed twice so the loop is seamless; the copy is hidden from screen readers -->
-        <figure class="shot"><button type="button" class="zoom" data-full="assets/govgig/screen-profile.png" aria-label="Enlarge: Business profile screen"><img src="assets/govgig/page/screen-profile.jpg" alt="Business profile screen"></button></figure>
-        <figure class="shot"><button type="button" class="zoom" data-full="assets/govgig/screen-aha.png" aria-label="Enlarge: AHA submittal document editor"><img src="assets/govgig/page/screen-aha.jpg" alt="AHA submittal document editor"></button></figure>
-        <figure class="shot"><button type="button" class="zoom" data-full="assets/govgig/screen-playbook.png" aria-label="Enlarge: Specification validation playbook agent"><img src="assets/govgig/page/screen-playbook.jpg" alt="Specification validation playbook agent"></button></figure>
-        <figure class="shot"><button type="button" class="zoom" data-full="assets/govgig/screen-dashboard.png" aria-label="Enlarge: Kitsap Naval Base Repair project dashboard"><img src="assets/govgig/page/screen-dashboard.jpg" alt="Kitsap Naval Base Repair project dashboard"></button></figure>
-        <figure class="shot" aria-hidden="true"><button type="button" class="zoom" data-full="assets/govgig/screen-profile.png" data-caption="Business profile screen" tabindex="-1"><img src="assets/govgig/page/screen-profile.jpg" alt=""></button></figure>
-        <figure class="shot" aria-hidden="true"><button type="button" class="zoom" data-full="assets/govgig/screen-aha.png" data-caption="AHA submittal document editor" tabindex="-1"><img src="assets/govgig/page/screen-aha.jpg" alt=""></button></figure>
-        <figure class="shot" aria-hidden="true"><button type="button" class="zoom" data-full="assets/govgig/screen-playbook.png" data-caption="Specification validation playbook agent" tabindex="-1"><img src="assets/govgig/page/screen-playbook.jpg" alt=""></button></figure>
-        <figure class="shot" aria-hidden="true"><button type="button" class="zoom" data-full="assets/govgig/screen-dashboard.png" data-caption="Kitsap Naval Base Repair project dashboard" tabindex="-1"><img src="assets/govgig/page/screen-dashboard.jpg" alt=""></button></figure>
-      </div>
-    </section>
-
-    <section class="cs-summary" aria-label="Quick summary">
-      <div class="cs-summary-head">
-        <span>Quick-summary</span>
-        <span class="muted">90-sec read</span>
-      </div>
-      <dl>
-        <dt>The Issue</dt>
-        <dd>Outdated federal construction workflows were costing teams time, revenue and energy.</dd>
-        <dt>My Job</dt>
-        <dd>I was the core senior designer that led product vision &amp; shaped + shipped designs while managing a team of 2.</dd>
-        <dt>My deliverables</dt>
-        <dd>AI-Powered Prototypes/Wireframes, Rapid Brainstorming Sessions, Weekly Design Standups, Dev-Ready Flows.</dd>
-        <dt>Results</dt>
-        <dd>An end-to-end construction management platform currently in it's seed stage, gaining users month over month.</dd>
-      </dl>
+    <section class="demo-box" aria-labelledby="demo-caption">
+      <figure>
+        <div data-submittal-demo></div>
+        <figcaption id="demo-caption"><span>Try it: the Submittal Register I redesigned</span><span class="demo-tag">Interactive</span> <button type="button" class="demo-open">Open larger</button></figcaption>
+      </figure>
     </section>
     </div>
 
-    <!-- ============ PROBLEM ============ -->
+    <!-- ============ PROBLEM: one line, three findings that lead to the decisions ============ -->
     <div class="part" id="problem" data-label="Problem">
-    <section class="cs-research">
-      <h2>When I started on GovGig I asked, <strong>How do current day-to-day operations look like?</strong></h2>
-      <p class="lead">Stakeholder workshops showed me that…</p>
-      <ol>
-        <li>Companies needed to tailor the platform to their workflows.</li>
-        <li>Familiar patterns were needed to bridge real-life tools.</li>
-        <li>Evolving industry needs called for scalable solutions.</li>
-      </ol>
+    <section class="cs-text">
+      <h2>Outdated workflows were costing federal construction teams time, revenue and energy</h2>
+      <p>Stakeholder workshops surfaced three needs. Each one shaped the product.</p>
+    </section>
+    <section class="needs" aria-label="What the workshops surfaced">
+      <a href="#familiar"><img src="assets/govgig/page/feature-schedule.png" alt="" style="object-position: 70% 78%"><b>Familiar patterns that bridge real-life tools</b></a>
+      <a href="#customize"><img src="assets/govgig/page/feature-dashboard.jpg" alt="" style="object-position: 0 45%"><b>A platform tailored to each company’s workflow</b></a>
+      <a href="#system"><img src="assets/govgig/page/feature-design-system.jpg" alt="" style="object-position: 0 0"><b>Solutions that scale as the industry changes</b></a>
     </section>
     </div>
 
     <div class="part" id="role" data-label="My role" data-block>
-    <div data-block>
       <section class="cs-text">
         <h2>What I was responsible for</h2>
       </section>
@@ -130,185 +106,136 @@
         </div>
       </section>
     </div>
+
+    <!-- ============ DECISIONS: heading, two or three short lines, then the picture ============ -->
+    <div class="part" id="risks-first" data-label="Risks first">
+    <section class="call">
+      <p class="call-num">Decision 1</p>
+      <h2>Show what’s late before showing everything</h2>
+      <dl>
+        <div data-block><dt>What I saw</dt><dd>Submittals lived in spreadsheets and emails, and GovGig’s first register was hard to use.</dd></div>
+        <div data-block><dt>What I chose</dt><dd>Open on risks and approval deadlines. The full list is one tab away.</dd></div>
+        <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What you gave up, or who pushed back]</span></dd></div>
+      </dl>
+    </section>
+    <figure class="ba" style="--at: 50%">
+      <div class="ba-frame">
+        <img src="assets/govgig/after-submittal-register.jpg" width="2880" height="2048" alt="After: the register opens on key numbers, how long items have been waiting, and critical path risks">
+        <img class="ba-before" src="assets/govgig/before-submittal-register.png" width="2880" height="2048" alt="Before: a dense spreadsheet-style table with grouped column headers that runs off the screen">
+        <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
+        <span class="ba-tag ba-tag--after" aria-hidden="true">After</span>
+        <span class="ba-handle" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the register before and after the redesign">
+      </div>
+      <figcaption>Drag to compare the first register with the redesign</figcaption>
+    </figure>
     </div>
 
-    <!-- ============ ACTION: process ============ -->
-    <div class="part" id="approach" data-label="Approach">
-    <section class="cs-text">
-      <h2>How I approached it</h2>
+    <div class="part" id="familiar" data-label="Familiar patterns">
+    <section class="call">
+      <p class="call-num">Decision 2</p>
+      <h2>Borrow from tools crews already trust</h2>
+      <dl>
+        <div data-block><dt>What I saw</dt><dd>Teams needed the platform to feel like the tools they use on real jobs.</dd></div>
+        <div data-block><dt>What I chose</dt><dd>Gantt charts, search-and-filter menus and the forms they already fill in.</dd></div>
+        <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What you gave up by staying familiar]</span></dd></div>
+      </dl>
     </section>
-    <section class="cards-4" aria-label="Design process">
-      <div class="info-card">
-        <span class="step-num">01</span>
-        <h3>Listen</h3>
-        <p data-block>Workshops with <span class="tbd">[who: e.g. PMs, contracting officers]</span>.</p>
-      </div>
-      <div class="info-card">
-        <span class="step-num">02</span>
-        <h3>Map</h3>
-        <p>Workflow maps from bid to delivery.</p>
-      </div>
-      <div class="info-card">
-        <span class="step-num">03</span>
-        <h3>Prototype</h3>
-        <p data-block>AI-powered prototypes in front of users in <span class="tbd">[X days]</span>.</p>
-      </div>
-      <div class="info-card">
-        <span class="step-num">04</span>
-        <h3>Ship</h3>
-        <p>Weekly standups and dev-ready handoffs.</p>
-      </div>
-    </section>
-    </div>
-
-    <!-- ============ ACTION: finding → decision → feature ============ -->
-    <div class="part" id="features" data-label="Findings to features">
-    <section class="cs-text">
-      <h2>From findings to features</h2>
-    </section>
-
-    <section class="fdf" aria-labelledby="fdf-1">
-      <div class="fdf-head">
-        <span class="fdf-num">01</span>
-        <div><p class="fdf-label">Finding</p><h3 id="fdf-1">Customization was necessary</h3></div>
-        <div><p class="fdf-label">What I did</p><p>A modular dashboard and a company profile each team can make its own.</p></div>
-      </div>
-      <div class="features features--framed">
-        <figure class="feature">
-          <button type="button" class="zoom" data-full="assets/govgig/feature-dashboard.png" aria-label="Enlarge: Welcome dashboard with AI prompt and widgets">
-            <img class="contain-full" src="assets/govgig/page/feature-dashboard.jpg" alt="Welcome dashboard with AI prompt and widgets">
-          </button>
-          <figcaption>AI-powered modular dashboard for scalability and customizable widgets</figcaption>
-        </figure>
-        <figure class="feature">
-          <button type="button" class="zoom" data-full="assets/govgig/feature-profile.png" aria-label="Enlarge: Company business profile page">
-            <img src="assets/govgig/page/feature-profile.jpg" alt="Company business profile page">
-          </button>
-          <figcaption>Customizable social-business profile designed for content heavy companies</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="fdf" aria-labelledby="fdf-2">
-      <div class="fdf-head">
-        <span class="fdf-num">02</span>
-        <div><p class="fdf-label">Finding</p><h3 id="fdf-2">Familiar patterns were needed</h3></div>
-        <div><p class="fdf-label">What I did</p><p>Screens modelled on tools crews already trust, like Gantt charts and search-and-filter menus.</p></div>
-      </div>
-      <div class="features features--framed">
-        <figure class="feature">
-          <button type="button" class="zoom" data-full="assets/govgig/feature-schedule.png" aria-label="Enlarge: Schedule with grouped activities and a three-week Gantt timeline">
-            <img class="contain-full" src="assets/govgig/page/feature-schedule.png" alt="Schedule with grouped activities and a three-week Gantt timeline">
-          </button>
-          <figcaption>Feature-rich scheduling tailored for users from CEOs to Carpenters</figcaption>
-        </figure>
-        <figure class="feature">
-          <button type="button" class="zoom" data-full="assets/govgig/feature-sidenav.png" aria-label="Enlarge: Project switcher in the side navigation">
-            <img class="crop-top" src="assets/govgig/page/feature-sidenav.png" alt="Project switcher in the side navigation: search, pre/post-award filters and project cards">
-          </button>
-          <figcaption>Quick-access projects menu from side-nav</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="fdf" aria-labelledby="fdf-3">
-      <div class="fdf-head">
-        <span class="fdf-num">03</span>
-        <div><p class="fdf-label">Finding</p><h3 id="fdf-3">Scalable systems for AI-forward designs</h3></div>
-        <div><p class="fdf-label">What I did</p><p>A design system of 40 components, so new modules ship faster.</p></div>
-      </div>
-      <div class="features features--framed">
-        <figure class="feature feature--wide">
-          <button type="button" class="zoom frame" data-full="assets/govgig/feature-design-system.jpg" aria-label="Enlarge: GovGig design system overview">
-            <img class="natural" src="assets/govgig/page/feature-design-system.jpg" alt="GovGig design system: colour ramps, Roboto type styles, buttons, inputs, badges, status pills, AI chatbox, to-do cards and stepper">
-          </button>
-          <figcaption>One design system across every module</figcaption>
-        </figure>
-      </div>
-    </section>
-    </div>
-
-    <!-- ============ ACTION: deep dive ============ -->
-    <div class="part" id="submittal-register" data-label="Submittal Register">
-    <section class="cs-text">
-      <h2>Submittal Register: catching risks before they slip</h2>
-      <p>Submittals lived in spreadsheets and emails, and the first attempt to design the Submittal Register was hard to use. The redesign flags risks and approval deadlines up front.</p>
-    </section>
-    <section class="features features--framed" style="margin-top:32px">
-      <figure class="feature feature--wide">
-        <button type="button" class="zoom frame" data-full="assets/govgig/before-submittal-register.png" aria-label="Enlarge: Previous submittal register">
-          <img class="natural" src="assets/govgig/before-submittal-register.png" alt="Previous submittal register: a dense spreadsheet-style table with grouped column headers">
-        </button>
-        <figcaption>Before: previous submittal register</figcaption>
+    <section class="bento">
+      <figure class="bento-wide">
+        <button type="button" class="zoom" data-full="assets/govgig/feature-schedule.png" aria-label="Enlarge: Schedule with grouped activities and a three-week Gantt timeline"><img src="assets/govgig/feature-schedule.png" alt="Schedule with grouped activities and a three-week Gantt timeline"></button>
+        <figcaption>One schedule, from CEOs to carpenters</figcaption>
       </figure>
-    </section>
-    <section class="demo-box" aria-labelledby="demo-caption">
       <figure>
-        <div data-submittal-demo></div>
-        <figcaption id="demo-caption"><span>After: try the Submittal Register</span><span class="demo-tag">Interactive</span> <button type="button" class="demo-open">Open larger</button></figcaption>
+        <button type="button" class="zoom" data-full="assets/govgig/screen-aha.png" aria-label="Enlarge: Activity hazard analysis form"><img src="assets/govgig/page/screen-aha.jpg" alt="Activity hazard analysis form open in the document editor" loading="lazy"></button>
+        <figcaption>Safety forms keep their official layout</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="zoom" data-full="assets/govgig/feature-sidenav.png" aria-label="Enlarge: Project switcher in the side navigation"><img src="assets/govgig/feature-sidenav.png" alt="Project switcher in the side navigation: search, pre/post-award filters and project cards" loading="lazy"></button>
+        <figcaption>Switch projects from the side menu</figcaption>
       </figure>
     </section>
-
-    <div data-block>
-      <section class="cs-text">
-        <h2>The calls behind the redesign</h2>
-      </section>
-      <section class="decisions" aria-label="Key decisions">
-        <article class="decision">
-          <h3>Submittal Register: the hardest decision</h3>
-          <dl>
-            <div data-block><dt>What we saw</dt><dd><span class="tbd">[What users struggled with in the old register]</span></dd></div>
-            <div data-block><dt>What I tried</dt><dd><span class="tbd">[The layouts you compared]</span></dd></div>
-            <div data-block><dt>What I chose</dt><dd><span class="tbd">[The call, and why]</span></dd></div>
-            <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What you gave up]</span></dd></div>
-          </dl>
-        </article>
-      </section>
-    </div>
     </div>
 
-    <!-- ============ ACTION: AI ============ -->
-    <div class="part" id="ai" data-label="Designing with AI">
+    <div class="part" id="customize" data-label="Room to customize">
+    <section class="call">
+      <p class="call-num">Decision 3</p>
+      <h2>Let every company make it their own</h2>
+      <dl>
+        <div data-block><dt>What I saw</dt><dd>Companies needed to tailor the platform to their own workflows.</dd></div>
+        <div data-block><dt>What I chose</dt><dd>A modular dashboard that starts with a prompt, and a profile each team can shape.</dd></div>
+        <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What flexibility cost you]</span></dd></div>
+      </dl>
+    </section>
+    <section class="bento bento--pair">
+      <figure>
+        <button type="button" class="zoom" data-full="assets/govgig/feature-dashboard.png" aria-label="Enlarge: Welcome dashboard with AI prompt and widgets"><img src="assets/govgig/page/feature-dashboard.jpg" alt="Welcome dashboard with AI prompt and widgets" loading="lazy"></button>
+        <figcaption>Modular dashboard with an AI prompt</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="zoom" data-full="assets/govgig/feature-profile.png" aria-label="Enlarge: Company business profile page"><img src="assets/govgig/page/feature-profile.jpg" alt="Company business profile page" loading="lazy"></button>
+        <figcaption>Company profile</figcaption>
+      </figure>
+    </section>
+    </div>
+
+    <!-- ============ AI IN THE PRODUCT ============ -->
+    <div class="part" id="ai" data-label="Designing for AI">
     <section class="cs-text">
-      <h2>AI that fits into the workflow, not on top of it</h2>
-      <p>AI where the work already happens, with a person in charge of every decision.</p>
+      <h2>AI does the first pass. A person makes the call.</h2>
     </section>
-    <section class="cards-3" aria-label="AI features">
-      <div class="info-card">
-        <h3>Ask GovGig</h3>
-        <p>One click away, answering from project documents.</p>
+    <!-- data-focus = left, top and width of the area to zoom to, in % of the screenshot -->
+    <section class="walk" aria-label="How AI checks a spec in GovGig">
+      <div class="walk-steps" role="tablist" aria-label="Steps">
+        <button type="button" role="tab" id="walk-1" aria-controls="walk-view" data-img="0" data-focus="0 0 100"><b>An agent reads the spec</b><span>In this sample project, that’s 1,012 pages.</span></button>
+        <button type="button" role="tab" id="walk-2" aria-controls="walk-view" data-img="0" data-focus="21 5 76"><b>Findings come back by priority</b><span>High, medium and low, so reviewers know where to start.</span></button>
+        <button type="button" role="tab" id="walk-3" aria-controls="walk-view" data-img="0" data-focus="47 33 36"><b>Every check shows its status</b><span>Complete, errors, in progress or not run yet.</span></button>
+        <button type="button" role="tab" id="walk-4" aria-controls="walk-view" data-img="1" data-focus="21.5 57 43"><b>A specialist reviews it</b><span>AI output gets its own review stage before any decision.</span></button>
       </div>
-      <div class="info-card">
-        <h3>Playbook agents</h3>
-        <p>Spec checks with findings sorted by priority.</p>
-      </div>
-      <div class="info-card">
-        <h3>Human in the loop</h3>
-        <p>A specialist reviews every AI output.</p>
+      <div class="walk-view" id="walk-view" role="tabpanel" aria-labelledby="walk-1">
+        <img src="assets/govgig/screen-playbook.png" width="2880" height="2048" alt="Specification validation agent: 13 findings sorted by priority, with the status of each check">
+        <img src="assets/govgig/after-submittal-register.jpg" width="2880" height="2048" alt="Status pipeline: AI output moves to specialist review, then awaiting decision" hidden>
+        <button type="button" class="walk-toggle" aria-label="Pause walkthrough"></button>
       </div>
     </section>
-    <section class="features features--framed" style="margin-top:24px">
-      <figure class="feature feature--wide">
-        <button type="button" class="zoom" data-full="assets/govgig/screen-playbook.png" aria-label="Enlarge: Specification validation playbook agent">
-          <img src="assets/govgig/page/screen-playbook.jpg" alt="Specification validation playbook agent with findings sorted by priority">
-        </button>
-        <figcaption>Specification validation agent</figcaption>
+    </div>
+
+    <!-- ============ AI IN MY PROCESS (hidden on the live site until filled in) ============ -->
+    <div class="part" id="ai-process" data-label="How I used AI" data-block>
+      <section class="cs-text">
+        <h2>From prompt to shipped screen</h2>
+        <p><span class="tbd">[One feature you prototyped with AI, and the tools you used]</span></p>
+      </section>
+      <section class="strip" aria-label="AI workflow">
+        <figure><div class="ph"><span>Image</span><strong>Your brief or prompt</strong></div><figcaption><b>Asked</b> <span class="tbd">[What you asked for]</span></figcaption></figure>
+        <figure><div class="ph"><span>Image</span><strong>Versions the AI made</strong></div><figcaption><b>Generated</b> <span class="tbd">[How many, how fast]</span></figcaption></figure>
+        <figure><div class="ph"><span>Image</span><strong>One you turned down</strong></div><figcaption><b>Rejected</b> <span class="tbd">[What was wrong with it]</span></figcaption></figure>
+        <figure><div class="ph"><span>Image</span><strong>The final screen</strong></div><figcaption><b>Shipped</b> <span class="tbd">[What you changed by hand]</span></figcaption></figure>
+      </section>
+    </div>
+
+    <div class="part" id="system" data-label="Design system">
+    <section class="cs-text">
+      <h2>40 components, so new modules ship faster</h2>
+    </section>
+    <section class="bento">
+      <figure class="bento-wide bento-natural">
+        <button type="button" class="zoom" data-full="assets/govgig/feature-design-system.jpg" aria-label="Enlarge: GovGig design system overview"><img src="assets/govgig/page/feature-design-system.jpg" width="2000" height="1125" alt="GovGig design system: colour ramps, Roboto type styles, buttons, inputs, badges, status pills, AI chatbox, to-do cards and stepper" loading="lazy"></button>
+        <figcaption>One design system across every module</figcaption>
       </figure>
     </section>
     </div>
 
     <!-- ============ RESULTS ============ -->
     <div class="part" id="results" data-label="Results">
-    <section class="cs-text">
-      <h2>The impact so far</h2>
-      <p>Seed stage, gaining users month over month.</p>
+    <section class="outcome">
+      <div><h2>Where it stands</h2><p>Seed stage, gaining users month over month.</p></div>
+      <div><h2>What I learned</h2><p>Familiar beats novel for experts: trust first, new features second.</p></div>
     </section>
     <section class="stats" data-block aria-label="Key results">
       <!-- PLACEHOLDERS: replace each value and label with real numbers -->
       <div class="stat"><b><span class="tbd">[XX]</span></b><span>active companies</span></div>
       <div class="stat"><b><span class="tbd">[XX%]</span></b><span>monthly user growth</span></div>
-      <div class="stat"><b><span class="tbd">[XX%]</span></b><span>faster submittal reviews</span></div>
-      <div class="stat"><b><span class="tbd">[X]</span></b><span>modules shipped</span></div>
     </section>
     <section class="quote" data-block>
       <blockquote>
@@ -316,19 +243,16 @@
         <footer><span class="tbd">[Name, role, company]</span></footer>
       </blockquote>
     </section>
-    </div>
 
-    <!-- ============ REFLECTION ============ -->
-    <div class="part" id="reflection" data-label="Reflection">
-    <section class="cs-text">
-      <h2>What I learned</h2>
-      <p>Familiar beats novel for experts: trust first, new features second.</p>
-      <p data-block><span class="tbd">[One lesson from leading a team of 2]</span></p>
-      <div data-block>
-        <h3>What's next</h3>
-        <p><span class="tbd">[What you'd design or measure next]</span></p>
-      </div>
-    </section>
+    <details class="more-detail">
+      <summary>More on how I worked</summary>
+      <dl>
+        <div><dt>Listen</dt><dd>Stakeholder workshops on how day-to-day operations run.</dd></div>
+        <div><dt>Map</dt><dd>Workflow maps from bid to delivery.</dd></div>
+        <div><dt>Prototype</dt><dd>Rapid brainstorming sessions and AI-powered prototypes.</dd></div>
+        <div><dt>Ship</dt><dd>Weekly design standups and dev-ready flows.</dd></div>
+      </dl>
+    </details>
     </div>
 
     <nav class="next-project" aria-label="Next project">

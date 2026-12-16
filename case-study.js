@@ -1,4 +1,4 @@
-// Case study pages: the section menu, the product tour tabs, and the draft bar that counts placeholders on localhost.
+// Case study pages: the section menu, the product tour tabs, the before/after slider, the walkthrough, and the draft bar that counts placeholders on localhost.
 (() => {
   document.querySelectorAll('.tour').forEach(tour => {
     const tabs = [...tour.querySelectorAll('[role="tab"]')];
@@ -18,6 +18,89 @@
       });
     });
     if (tabs.length) select(tabs[0]);
+  });
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Before / after slider: the range input moves the split; it sweeps once on first view to show it can be dragged
+  document.querySelectorAll('.ba').forEach(ba => {
+    const range = ba.querySelector('input');
+    const set = v => { range.value = v; ba.style.setProperty('--at', `${v}%`); };
+    let touched = false;
+    range.addEventListener('input', () => { touched = true; ba.style.setProperty('--at', `${range.value}%`); });
+    range.addEventListener('pointerdown', () => { touched = true; });
+    if (still) return;
+    range.step = 'any';
+    set(88);
+    new IntersectionObserver(([e], seen) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      const start = performance.now();
+      const step = now => {
+        if (touched) return;
+        const t = Math.min(1, Math.max(0, now - start) / 1400);
+        set(88 - 48 * (1 - (1 - t) ** 3));
+        if (t < 1) return requestAnimationFrame(step);
+        range.step = 2;
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.5 }).observe(ba);
+    range.addEventListener('keydown', () => { range.step = 2; });
+  });
+
+  // Walkthrough: each step zooms the screenshot to data-focus ("left top width", in %). Plays while on screen until paused or a step is picked.
+  document.querySelectorAll('.walk').forEach(walk => {
+    const STEP = 5000;
+    const ICON = {
+      pause: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+      play: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>',
+    };
+    const tabs = [...walk.querySelectorAll('[role="tab"]')];
+    const view = walk.querySelector('.walk-view');
+    const imgs = [...view.querySelectorAll('img')];
+    const toggle = walk.querySelector('.walk-toggle');
+    let at = 0, wanted = !still, visible = false, timer;
+
+    walk.style.setProperty('--step', `${STEP}ms`);
+    const show = i => {
+      at = i;
+      tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+      view.setAttribute('aria-labelledby', tabs[i].id);
+      const img = imgs[tabs[i].dataset.img];
+      const [x, y, w] = tabs[i].dataset.focus.split(' ').map(Number);
+      const zoom = `scale(${100 / w}) translate(${-x}%, ${-y}%)`;
+      if (img.hidden) {
+        // a different screen: show it whole first, then zoom in
+        imgs.forEach(o => { o.hidden = o !== img; });
+        img.style.transform = 'none';
+        img.getBoundingClientRect();
+      }
+      img.style.transform = zoom;
+    };
+    const run = () => {
+      const on = wanted && visible;
+      clearTimeout(timer);
+      walk.classList.toggle('is-playing', on);
+      toggle.innerHTML = wanted ? ICON.pause : ICON.play;
+      toggle.setAttribute('aria-label', wanted ? 'Pause walkthrough' : 'Play walkthrough');
+      if (on) timer = setTimeout(() => { show((at + 1) % tabs.length); run(); }, STEP);
+    };
+    const pick = i => { wanted = false; show(i); run(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', e => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const n = (i + d + tabs.length) % tabs.length;
+        pick(n);
+        tabs[n].focus();
+      });
+    });
+    toggle.addEventListener('click', () => { wanted = !wanted; run(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.4 }).observe(view);
+    show(0);
+    run();
   });
 
   const root = document.documentElement;

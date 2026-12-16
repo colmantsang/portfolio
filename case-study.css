@@ -897,3 +897,105 @@ html:not(.draft) .note { display: none !important; }
   html:has(.split) { scroll-padding-top: 180px; }
   .rail-nav { top: 98px; }
 }
+
+/* ==== Visual-first sections (govgig.html) ==== */
+
+/* Findings as picture links to the decisions they led to */
+.needs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1080px; margin: 32px auto 0; padding: 0 24px; }
+.needs a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--navy); transition: border-color 0.2s; }
+.needs a:hover { border-color: var(--navy); }
+.needs a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.needs img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
+.needs b { display: block; padding: 16px 18px 20px; font-family: "Space Grotesk", sans-serif; font-size: 18px; line-height: 1.3; }
+
+/* A decision: heading, then two or three short notes side by side */
+.call { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.call-num { margin: 0 0 8px; font-size: 17px; color: var(--muted); }
+.call h2, .outcome h2 { margin: 0; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 32px; line-height: 1.2; color: var(--navy); text-wrap: balance; }
+.call dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 40px; margin: 24px 0 0; }
+.call dt { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.call dd { max-width: 46ch; margin: 4px 0 0; font-size: 18px; line-height: 1.45; }
+
+/* Before / after slider: a range input covers the pictures, --at is where the split sits */
+.ba { max-width: 1080px; margin: 32px auto 0; padding: 0 24px; }
+.ba-frame { position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 16px 32px rgba(20, 33, 61, 0.14); }
+.ba-frame img { display: block; width: 100%; height: auto; }
+.ba-frame .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.ba-frame input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: var(--navy); pointer-events: none; }
+.ba-handle svg { position: absolute; top: 50%; left: 50%; box-sizing: content-box; padding: 11px; border-radius: 50%; background: var(--navy); color: #fff; transform: translate(-50%, -50%); }
+.ba-frame:has(input:focus-visible) .ba-handle svg { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ba-tag { position: absolute; bottom: 16px; padding: 6px 14px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 600; pointer-events: none; }
+.ba-tag--before { left: 16px; }
+.ba-tag--after { right: 16px; }
+.ba figcaption, .bento figcaption { margin-top: 14px; font-size: 17px; line-height: 1.4; color: var(--muted); }
+
+/* Large screens: one wide, then two below */
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; max-width: 1080px; margin: 32px auto 0; padding: 0 24px; }
+.bento figure { min-width: 0; margin: 0; }
+.bento-wide { grid-column: 1 / -1; }
+.bento button.zoom { height: auto; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.bento img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.bento-wide img { aspect-ratio: 16 / 9; }
+.bento--pair img { aspect-ratio: 5 / 4; }
+.bento-natural img { aspect-ratio: auto; }
+
+/* Walkthrough: steps on the left, the matching part of the screen zoomed in on the right */
+.walk { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 1080px; margin: 32px auto 0; padding: 0 24px; }
+.walk-steps { display: grid; gap: 4px; }
+.walk-steps button { position: relative; padding: 14px 12px 16px 18px; border: 0; background: none; font: inherit; text-align: left; color: var(--muted); cursor: pointer; }
+.walk-steps button::before, .walk-steps button::after { content: ""; position: absolute; left: 0; top: 0; width: 3px; height: 100%; background: var(--line); }
+.walk-steps button::after { background: var(--gold); transform: scaleY(0); transform-origin: top; }
+.walk-steps button[aria-selected="true"]::after { transform: none; }
+.walk.is-playing button[aria-selected="true"]::after { animation: walk-fill var(--step, 5s) linear; }
+@keyframes walk-fill { from { transform: scaleY(0); } }
+.walk-steps button:hover { color: var(--ink); }
+.walk-steps button:focus-visible, .walk-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.walk-steps b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 18px; line-height: 1.3; }
+.walk-steps span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.4; }
+.walk-steps [aria-selected="true"] { color: var(--ink); }
+.walk-steps [aria-selected="true"] b { color: var(--navy); }
+.walk-view { position: relative; overflow: hidden; aspect-ratio: 2880 / 2048; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 16px 32px rgba(20, 33, 61, 0.14); }
+.walk-view img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+.walk-view img[hidden] { display: none; }
+.walk-toggle { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--navy); color: #fff; cursor: pointer; }
+
+/* AI workflow strip */
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; max-width: 1080px; margin: 32px auto 0; padding: 0 24px; }
+.strip figure { margin: 0; }
+.strip .ph, .strip img { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; }
+.strip figcaption { margin-top: 12px; font-size: 17px; line-height: 1.4; }
+.strip figcaption b { display: block; color: var(--navy); }
+
+.outcome { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.outcome h2 { font-size: 18px; font-weight: 700; }
+.outcome p { margin: 10px 0 0; font-family: "Space Grotesk", sans-serif; font-size: 26px; line-height: 1.3; color: var(--navy); text-wrap: balance; }
+
+.more-detail { max-width: 1080px; margin: 48px auto 0; padding: 0 24px; }
+.more-detail summary { padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 600; color: var(--navy); cursor: pointer; }
+.more-detail summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.more-detail dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 28px; margin: 24px 0 0; }
+.more-detail dt { font-weight: 700; font-size: 17px; }
+.more-detail dd { margin: 4px 0 0; font-size: 17px; line-height: 1.45; }
+
+@media (min-width: 1000px) {
+  .split :is(.needs, .call, .ba, .bento, .walk, .strip, .outcome, .more-detail) { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 760px) {
+  .needs { grid-template-columns: 1fr; gap: 14px; }
+  .needs a { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; }
+  .needs img { height: 100%; min-height: 92px; aspect-ratio: auto; border: 0; border-right: 1px solid var(--line); }
+  .needs b { padding: 14px 16px; font-size: 17px; }
+  .call h2 { font-size: 26px; }
+  .bento { grid-template-columns: 1fr; }
+  .bento-wide img { aspect-ratio: 4 / 3; }
+  .bento-natural img { aspect-ratio: auto; }
+  .walk { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .walk-view { order: -1; }
+  .outcome { grid-template-columns: 1fr; }
+  .outcome p { font-size: 22px; }
+  .ba-tag { bottom: 10px; padding: 4px 10px; font-size: 13px; }
+  .ba-tag--before { left: 10px; }
+  .ba-tag--after { right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .walk-view img { transition: none; } }
