@@ -1,4 +1,4 @@
-// Event photo stacks: the arrows (or clicking a side photo) turn the fan one photo at a time.
+// Event photo stacks: the arrows turn the fan one photo at a time; clicking a photo enlarges it.
 (() => {
   document.querySelectorAll('.stack-stage').forEach(stage => {
     const photos = [...stage.querySelectorAll('.photo')];
@@ -10,17 +10,15 @@
         const offset = (i - center + n) % n;
         const pos = offset === 0 ? 'center' : offset === 1 ? 'right' : offset === n - 1 ? 'left' : 'back';
         photo.dataset.pos = pos;
-        photo.setAttribute('aria-hidden', pos === 'center' ? 'false' : 'true');
+        photo.inert = pos === 'back';
       });
     };
     const turn = step => { center = (center + step + n) % n; place(); };
 
     stage.querySelector('.stack-btn--next').addEventListener('click', () => turn(1));
     stage.querySelector('.stack-btn--prev').addEventListener('click', () => turn(-1));
-    photos.forEach(photo => photo.addEventListener('click', () => {
-      if (photo.dataset.pos === 'right') turn(1);
-      else if (photo.dataset.pos === 'left') turn(-1);
-    }));
+    // Clicking a photo enlarges it (lightbox.js); the stack turns to whichever photo is showing
+    stage.addEventListener('lightbox-show', e => { center = photos.indexOf(e.target.closest('.photo')); place(); });
     place();
   });
 })();
