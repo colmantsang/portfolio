@@ -113,11 +113,11 @@ a { color: inherit; text-decoration: none; }
 /* Stickers: cut-out objects that sway gently, drift with the pointer and grow a little on hover.
    --u is the sticker scale; --w each one's width; --tilt its resting angle. */
 .stickers {
-  --u: clamp(0.54px, 0.19vw - 0.04px, 1.1px);
+  --u: clamp(0.5px, 0.16vw, 0.9px);
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 36px;
+  margin: 0 0 64px;
   pointer-events: none;
 }
 .sticker {
@@ -174,17 +174,18 @@ a { color: inherit; text-decoration: none; }
   /* Centred in a margin, then nudged by --dx */
   .sticker { position: absolute; top: var(--y); margin: 0; }
   .sticker--racket, .sticker--figma, .sticker--skis, .sticker--claude { left: calc(var(--margin) / 2 - var(--w) * var(--u) / 2 + var(--dx, 0) * var(--u)); }
-  .sticker--codex, .sticker--putter, .sticker--jira { right: calc(var(--margin) / 2 - var(--w) * var(--u) / 2 + var(--dx, 0) * var(--u)); }
+  .sticker--goggles, .sticker--codex, .sticker--putter, .sticker--golf-ball, .sticker--jira { right: calc(var(--margin) / 2 - var(--w) * var(--u) / 2 + var(--dx, 0) * var(--u)); }
 
-  .sticker--racket { --w: 128; --y: 150px; left: min(var(--margin) / 2 - 64 * var(--u), var(--margin) - 168 * var(--u)); } /* never reaches the intro text */
-  .sticker--figma { --w: 96; --y: 530px; --dx: 26; }
-  .sticker--skis { margin: 0; --w: 58; --y: 690px; --dx: -10; }
-  .sticker--claude { --w: 100; --y: 1190px; --dx: 10; }
-  .sticker--goggles { --w: 240; --y: 190px; left: calc(50% + 180px); }
-  .sticker--golf-ball { --w: 112; --y: 216px; left: calc(50% + 180px + 252 * var(--u)); }
-  .sticker--codex { --w: 104; --y: 400px; --dx: 12; }
-  .sticker--putter { --w: 176; --y: 600px; }
-  .sticker--jira { --w: 96; --y: 860px; --dx: -14; }
+  /* --y starts level with the Ontario and iConnectED cards */
+  .sticker--racket { --w: 88; --y: 850px; left: min(var(--margin) / 2 - 44 * var(--u), var(--margin) - 115 * var(--u)); }
+  .sticker--figma { --w: 64; --y: 1120px; --dx: 24; }
+  .sticker--skis { margin: 0; --w: 40; --y: 1260px; --dx: -14; }
+  .sticker--claude { --w: 66; --y: 1640px; --dx: 14; }
+  .sticker--goggles { --w: 150; --y: 860px; }
+  .sticker--codex { --w: 68; --y: 1030px; --dx: 24; }
+  .sticker--putter { --w: 120; --y: 1180px; --dx: -10; }
+  .sticker--golf-ball { --w: 72; --y: 1400px; --dx: 18; }
+  .sticker--jira { --w: 62; --y: 1600px; --dx: -20; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sticker { animation: none; translate: none; }
