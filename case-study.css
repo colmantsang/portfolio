@@ -811,26 +811,23 @@ html:not(.draft) .note { display: none !important; }
 .rail-nav a:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 
 @media (min-width: 1000px) {
-  html:has(.split) { scroll-padding-top: 56px; }
-
-  /* Site nav sits at the top of the menu panel */
-  .split .nav-wrap { position: fixed; top: 0; left: 0; width: var(--rail); padding: 20px 28px 0; }
-  .split .nav { max-width: none; padding: 0 0 0 4px; background: none; border-radius: 0; box-shadow: none; }
-  .split .nav-avatar img { width: 56px; height: 56px; }
-
+  /* A rounded panel under the floating site nav (which ends 106px from the top) */
   .rail {
     position: fixed;
-    inset: 0 auto 0 0;
+    top: 124px;
+    bottom: 24px;
+    left: 24px;
     z-index: 5;
     display: flex;
     flex-direction: column;
-    width: var(--rail);
-    padding: 112px 28px 24px;
+    width: calc(var(--rail) - 24px);
+    padding: 18px 16px 16px;
+    border-radius: 22px;
     background: var(--card);
   }
-  .rail-title { margin: 0 0 12px; padding: 0 20px; font-size: 17px; color: #40637a; }
+  .rail-title { margin: 0 0 8px; padding: 0 20px; font-size: 17px; color: #40637a; }
   .rail-nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
-  .rail-nav a { padding: 10px 20px 11px; border-radius: 14px; }
+  .rail-nav a { padding: 8px 20px 9px; border-radius: 14px; }
   .rail-nav a b { font-size: 22px; line-height: 1.25; }
   .rail-nav a span { margin-top: 1px; font-size: 16px; line-height: 1.35; }
   /* Not enough height for every description: keep the current one only (class set in JS) */
@@ -841,7 +838,7 @@ html:not(.draft) .note { display: none !important; }
   .rail .cs-tabs button { flex: 1; padding: 10px 12px; font-size: 16px; }
 
   /* Content column: everything shares one left edge */
-  .split .cs { margin-left: var(--rail); padding: 56px clamp(32px, 4.5vw, 72px) 96px; }
+  .split .cs { margin-left: var(--rail); padding: 58px clamp(32px, 4.5vw, 72px) 96px; }
   .split .cs > *, .split .part > * { max-width: 1080px; }
   .split :is(.cs-hero, .cs-summary, .cs-research, .cs-text, .cs-showcase, .cs-wide, .facts, .features, .compare h3, .cards-3, .cards-4,
     .stats, .quote, .callout, .fdf, .tour, .owned, .decisions, .note, .annotated, .showcase-row, .phones, .demo-box, .next-project) {
@@ -875,7 +872,7 @@ html:not(.draft) .note { display: none !important; }
   .split .cards-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .split .annotated { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 40px; }
   .split .annotated--wide { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-  .split .notes { top: 56px; }
+  .split .notes { top: 130px; }
   .split .phones { gap: 18px; }
   .split .demo-box > figure { padding: 14px; border-radius: 18px; }
   .split .demo-box figcaption { margin-top: 16px; font-size: 18px; }
@@ -883,20 +880,26 @@ html:not(.draft) .note { display: none !important; }
 }
 
 @media (max-width: 999px) {
-  html:has(.split) { scroll-padding-top: 88px; }
-  html:has(.split .rail .cs-tabs) { scroll-padding-top: 144px; }
-  .split .nav-wrap { position: relative; top: 0; padding-top: 18px; }
-  .rail { position: sticky; top: 0; z-index: 9; margin-top: 16px; padding: 10px 0; background: #fff; border-bottom: 1px solid #e3e8ec; }
+  html:has(.split) { scroll-padding-top: 196px; }
+  /* Only the strip of names is pinned, just under the site nav; Ontario's project switch scrolls away */
+  .rail { display: contents; }
   .rail-title { display: none; }
-  .rail-nav { display: flex; gap: 4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .rail-nav { position: sticky; top: 114px; z-index: 9; display: flex; gap: 4px; max-width: 610px; margin: 26px 16px 0; padding: 6px; border-radius: 22px; background: #fff; box-shadow: 0 10px 28px rgba(0, 45, 70, 0.12); overflow-x: auto; scrollbar-width: none; }
+  @media (min-width: 642px) { .rail-nav { margin-inline: auto; } }
   .rail-nav::-webkit-scrollbar { display: none; }
-  .rail-nav a { flex: none; padding: 10px 14px; border-radius: 999px; }
+  .rail-nav a { flex: none; padding: 10px 14px; border-radius: 16px; }
   .rail-nav a b { font-size: 16px; line-height: 1.25; white-space: nowrap; }
   .rail-nav a span { display: none; }
   .rail-nav a[aria-current] { background: var(--card); }
-  .rail .cs-tabs { width: auto; max-width: none; margin: 0 16px 8px; }
+  .rail .cs-tabs { width: auto; max-width: 610px; margin: 34px 16px 0; }
+  @media (min-width: 642px) { .rail .cs-tabs { margin-inline: auto; width: 610px; } }
   .split .part { margin-top: 72px; }
   .split .cs-hero { margin-top: 40px; }
   .split .part > .cs-text:first-child, .split .part > .cs-research:first-child { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html:has(.split) { scroll-behavior: auto; } .rail-nav a { transition: none; } }
+/* The site nav is 16px shorter on phones (styles.css), so the strip sits closer */
+@media (max-width: 600px) {
+  html:has(.split) { scroll-padding-top: 180px; }
+  .rail-nav { top: 98px; }
+}
