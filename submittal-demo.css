@@ -781,3 +781,11 @@ td.c-id { font-variant-numeric: tabular-nums; }
 
 .sd .sd-count[hidden] { display: none; }
 .sl-filter .sd-count { margin-left: 2px; }
+
+/* ---------- "Open larger": the live demo moves into a dialog and back, keeping its state ---------- */
+.demo-open { margin-left: auto; padding: 8px 16px; border: 1px solid #b9cbd6; border-radius: 999px; background: #fff; color: var(--blue); font: 600 16px Figtree, sans-serif; cursor: pointer; }
+.demo-open:hover { border-color: var(--blue); }
+.demo-open:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.demo-dialog { width: min(1440px, 100vw - 48px, (100vh - 96px) * 1.6); max-width: none; max-height: none; padding: 0; border: 0; background: none; overflow: visible; }
+.demo-dialog::backdrop { background: rgba(0, 0, 0, 0.85); }
+@media (max-width: 999px) { .demo-open { display: none; } }

@@ -299,6 +299,31 @@
   };
   new ResizeObserver(fit).observe(root);
 
+  // ---------- "Open larger": move the running demo into a dialog, then put it back ----------
+  const enlarge = document.querySelector('.demo-open');
+  if (enlarge) {
+    const box = document.createElement('dialog');
+    box.className = 'demo-dialog';
+    box.setAttribute('aria-label', 'Submittal Register demo');
+    box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+    document.body.append(box);
+    const spot = document.createComment('demo');
+    enlarge.addEventListener('click', () => {
+      root.before(spot);
+      spot.parentElement.style.minHeight = `${spot.parentElement.offsetHeight}px`; // page doesn't jump while it is away
+      box.append(root);
+      box.showModal();
+      document.documentElement.classList.add('lightbox-open');
+    });
+    box.addEventListener('close', () => {
+      spot.parentElement.style.minHeight = '';
+      spot.replaceWith(root);
+      document.documentElement.classList.remove('lightbox-open');
+    });
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+    box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
+  }
+
   // ---------- signatures menu ----------
   const signBtn = $('.sd-sign');
   const menu = $('.sd-menu');

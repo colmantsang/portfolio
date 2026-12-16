@@ -17,7 +17,7 @@
     if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.documentElement.classList.add('draft');
   </script>
 </head>
-<body class="plain">
+<body class="plain split">
   <header class="nav-wrap">
     <nav class="nav">
       <a href="index.html" class="nav-avatar" aria-label="Home">
@@ -41,7 +41,13 @@
     </nav>
   </header>
 
+  <aside class="rail">
+    <p class="rail-title">Akari</p>
+    <nav class="rail-nav" aria-label="Sections"></nav>
+  </aside>
+
   <main class="cs">
+    <div class="part" id="overview" data-label="Overview" data-sub="Role, timeline and the short version">
     <section class="cs-hero">
       <p class="eyebrow">Akari · Science to People</p>
       <h1>From peer-reviewed research to a ready-to-post script, on one screen</h1>
@@ -71,9 +77,10 @@
         <div data-block><dt>Results</dt><dd>A working product in closed beta, with a waitlist open to creators.</dd></div>
       </dl>
     </section>
+    </div>
 
-    <section class="cs-text" id="solution">
-      <p class="eyebrow">Solution</p>
+    <div class="part" id="solution" data-label="Final product" data-sub="Research beside the studio">
+    <section class="cs-text">
       <h2>Research on the left, studio on the right</h2>
       <p>Every screen below keeps the sourced answer in view while the creator works.</p>
     </section>
@@ -97,9 +104,10 @@
         <figcaption>Zoom out to see every script, caption and visual for a topic together.</figcaption>
       </figure>
     </section>
+    </div>
 
-    <section class="cs-text" id="problem">
-      <p class="eyebrow">Problem</p>
+    <div class="part" id="problem" data-label="Problem" data-sub="Posting fast versus checking facts">
+    <section class="cs-text">
       <h2>Fast content and careful science pull against each other</h2>
       <p>Science to People, the nonprofit behind Akari, builds tools that help communicators find and verify evidence. It <a href="https://www.sciencetopeople.org/" target="_blank" rel="noopener">cites NIH figures</a> that up to 87% of health-related social posts contain inaccurate information.</p>
       <p>Akari’s creators had to find a study, check it, and rewrite it for each channel. The product had to make the accurate route the quick one.</p>
@@ -109,7 +117,9 @@
       <h2>Who we designed for</h2>
       <p><span class="tbd">[Who the creators were, how you reached them, and a quote or habit that stuck with you]</span></p>
     </section>
+    </div>
 
+    <div class="part" id="role" data-label="My role" data-sub="What I owned and what I shared" data-block>
     <div data-block>
       <section class="cs-text">
         <h2>What I was responsible for</h2>
@@ -131,9 +141,10 @@
         </div>
       </section>
     </div>
+    </div>
 
-    <section class="cs-text" id="research">
-      <p class="eyebrow">Research</p>
+    <div class="part" id="research" data-label="Research" data-sub="Two directions, tested with users">
+    <section class="cs-text">
       <h2>Two directions, tested with users</h2>
       <p>Usability testing in Maze began in March 2025. Direction A gave creation its own page. Direction B put the chat and the studio side by side.</p>
       <p data-block><span class="tbd">[How many people took part in each test, and how you recruited them]</span></p>
@@ -149,9 +160,10 @@
         <figcaption><strong>B: side by side.</strong> People said having everything in one place was easier, but mixed up “Edit in Studio” and “Create”.</figcaption>
       </figure>
     </section>
+    </div>
 
-    <section class="cs-text" id="decisions">
-      <p class="eyebrow">Decisions</p>
+    <div class="part" id="decisions" data-label="Decisions" data-sub="Four changes the tests led to">
+    <section class="cs-text">
       <h2>From findings to the final design</h2>
     </section>
 
@@ -189,9 +201,10 @@
         </dl>
       </article>
     </section>
+    </div>
 
+    <div class="part" id="iteration" data-label="Iteration" data-sub="From VeriSci.AI to Akari">
     <section class="cs-text">
-      <p class="eyebrow">Iteration</p>
       <h2>Where it started, and what was built</h2>
       <p>The product began as VeriSci.AI. Akari gave creators their own brand and a simpler starting point: one question, “what do you want to create today?”</p>
     </section>
@@ -206,7 +219,9 @@
         <figcaption><strong>Built:</strong> one prompt box first, with shortcuts and trending topics below.</figcaption>
       </figure>
     </section>
+    </div>
 
+    <div class="part" id="design-qa" data-label="Design QA" data-sub="Matching the build to the design">
     <section class="cs-text">
       <h2>Closing the gap between design and build</h2>
       <p>Once the product was coded, seven areas were audited against Figma: studio, library, analytics, topics, vibes, history and settings. Notes ranged from a wrong button blue (#3B82F6 in the build, #0275DE in the design) to menus that were cut off.</p>
@@ -222,9 +237,10 @@
         <figcaption><strong>Analytics</strong> suggest what to make next from past topics.</figcaption>
       </figure>
     </section>
+    </div>
 
-    <section class="cs-text" id="results">
-      <p class="eyebrow">Results</p>
+    <div class="part" id="results" data-label="Results" data-sub="In closed beta">
+    <section class="cs-text">
       <h2>In closed beta</h2>
       <p>Akari is live with a limited group, and <a href="https://www.tryakari.com/" target="_blank" rel="noopener">creators can join the waitlist</a>.</p>
     </section>
@@ -238,13 +254,15 @@
       </section>
       <section class="cs-text" style="margin-top:24px"><p><span class="tbd">[How and when these were measured. Delete any tile you can’t back up]</span></p></section>
     </div>
+    </div>
 
-    <section class="cs-text" id="reflection" data-block>
-      <p class="eyebrow">Reflection</p>
+    <div class="part" id="reflection" data-label="Reflection" data-sub="What I learned" data-block>
+    <section class="cs-text" data-block>
       <h2>What I learned</h2>
       <p><span class="tbd">[One lesson about designing AI tools people can trust]</span></p>
       <p><span class="tbd">[What you would test or change next]</span></p>
     </section>
+    </div>
 
     <nav class="next-project" aria-label="Next project">
       <a href="ontario.html">

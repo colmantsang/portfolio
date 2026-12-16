@@ -17,7 +17,7 @@
     if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.documentElement.classList.add('draft');
   </script>
 </head>
-<body class="plain">
+<body class="plain split">
   <header class="nav-wrap">
     <nav class="nav">
       <a href="index.html" class="nav-avatar" aria-label="Home">
@@ -41,7 +41,13 @@
     </nav>
   </header>
 
+  <aside class="rail">
+    <p class="rail-title">iConnectED</p>
+    <nav class="rail-nav" aria-label="Sections"></nav>
+  </aside>
+
   <main class="cs">
+    <div class="part" id="overview" data-label="Overview" data-sub="Role, timeline and the short version">
     <section class="cs-hero">
       <p class="eyebrow">iConnectED</p>
       <h1>Positive learning experiences for underserved and marginalized communities</h1>
@@ -81,7 +87,9 @@
         <dd>Faster development and more efficient sprints, with designs now being tested and launched to teachers in remote countries.</dd>
       </dl>
     </section>
+    </div>
 
+    <div class="part" id="problem" data-label="Problem" data-sub="What stood between users and learning">
     <section class="cs-research">
       <h2>Before launch, we asked, <strong>What's standing between users and learning?</strong></h2>
       <p class="lead">We focused on systematically addressing key issues, starting with critical areas needed to launch the platform, including…</p>
@@ -92,7 +100,9 @@
       </ol>
       <p class="body">Our goal was to implement a design system while creating new designs to meet evolving stakeholder priorities and adding features each sprint.</p>
     </section>
+    </div>
 
+    <div class="part" id="role" data-label="My role" data-sub="What I owned and what I shared" data-block>
     <div data-block>
       <section class="cs-text">
         <h2>What I was responsible for</h2>
@@ -114,9 +124,10 @@
         </div>
       </section>
     </div>
+    </div>
 
+    <div class="part" id="decisions" data-label="Decisions" data-sub="Three calls that shaped the product">
     <section class="cs-text">
-      <p class="eyebrow">Decisions</p>
       <h2>The decisions that mattered</h2>
     </section>
 
@@ -146,7 +157,9 @@
         </dl>
       </article>
     </section>
+    </div>
 
+    <div class="part" id="design-system" data-label="Design system" data-sub="Shared, documented components">
     <section class="cs-text">
       <h2>Crafting a robust design system</h2>
       <p>As the platform scaled with more features, users, and team members, I ensured components and design elements were adaptable and scalable, using advanced properties for complex components.</p>
@@ -169,7 +182,9 @@
       </div>
       <p class="more">+ 20 more design system component categories</p>
     </section>
+    </div>
 
+    <div class="part" id="before-after" data-label="Before and after" data-sub="Dashboard and courses">
     <section class="cs-text">
       <h2>Simplifying the UX with new designs</h2>
       <p>I optimized the platform for quick access to hotspots and simplicity, drawing on pre-existing UX patterns from social media sites and learning platforms.</p>
@@ -180,11 +195,11 @@
       <h3>Dashboard screens</h3>
       <div class="features">
         <figure class="feature">
-          <img src="assets/iconnected/dashboard-before.png" alt="Previous educator dashboard design">
+          <button type="button" class="zoom" data-full="assets/iconnected/dashboard-before.png" aria-label="Enlarge: Previous educator dashboard design"><img src="assets/iconnected/dashboard-before.png" alt="Previous educator dashboard design"></button>
           <figcaption>Previous design</figcaption>
         </figure>
         <figure class="feature feature--after">
-          <img src="assets/iconnected/dashboard-after.png" alt="Updated educator dashboard with course cards and stats">
+          <button type="button" class="zoom" data-full="assets/iconnected/dashboard-after.png" aria-label="Enlarge: Updated educator dashboard with course cards and stats"><img src="assets/iconnected/dashboard-after.png" alt="Updated educator dashboard with course cards and stats"></button>
           <figcaption>Updated design</figcaption>
         </figure>
       </div>
@@ -194,16 +209,18 @@
       <h3>Courses screens</h3>
       <div class="features">
         <figure class="feature">
-          <img src="assets/iconnected/courses-before.png" alt="Previous courses table design">
+          <button type="button" class="zoom" data-full="assets/iconnected/courses-before.png" aria-label="Enlarge: Previous courses table design"><img src="assets/iconnected/courses-before.png" alt="Previous courses table design"></button>
           <figcaption>Previous design</figcaption>
         </figure>
         <figure class="feature feature--after">
-          <img src="assets/iconnected/courses-after.png" alt="Updated courses design">
+          <button type="button" class="zoom" data-full="assets/iconnected/courses-after.png" aria-label="Enlarge: Updated courses design"><img src="assets/iconnected/courses-after.png" alt="Updated courses design"></button>
           <figcaption>Updated design</figcaption>
         </figure>
       </div>
     </section>
+    </div>
 
+    <div class="part" id="results" data-label="Results" data-sub="What the new designs changed">
     <section class="cs-text">
       <h2>The results of the new designs</h2>
       <p>Because the new designs were built from design system elements, development time decreased and efficiency increased with every weekly sprint. Documenting features and functionality also helped developers translate designs into better code.</p>
@@ -218,19 +235,23 @@
       </section>
       <section class="cs-text" style="margin-top:24px"><p><span class="tbd">[How and when these were measured]</span></p></section>
     </div>
+    </div>
 
+    <div class="part" id="reflection" data-label="Reflection" data-sub="What I learned" data-block>
     <section class="cs-text" data-block>
-      <p class="eyebrow">Reflection</p>
       <h2>What I learned</h2>
       <p><span class="tbd">[One lesson from designing for low bandwidth and first-time users]</span></p>
       <p><span class="tbd">[What you would do differently]</span></p>
     </section>
+    </div>
 
+    <div class="part" id="next" data-label="What’s next" data-sub="The future of iConnectED">
     <section class="cs-text">
       <h2>The future of iConnectED</h2>
       <p>iConnectED is still in active development and is being tested and launched with teachers in remote countries. The Indigenous Friends Association plans to expand iConnectED further and continue the project.</p>
       <a class="cta" href="https://iconnected.app/" target="_blank" rel="noopener">Check out the website <span aria-hidden="true">→</span></a>
     </section>
+    </div>
 
     <nav class="next-project" aria-label="Next project">
       <a href="govgig.html">

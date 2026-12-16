@@ -18,7 +18,7 @@
     if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.documentElement.classList.add('draft');
   </script>
 </head>
-<body class="plain">
+<body class="plain split">
   <header class="nav-wrap">
     <nav class="nav">
       <a href="index.html" class="nav-avatar" aria-label="Home">
@@ -42,7 +42,13 @@
     </nav>
   </header>
 
+  <aside class="rail">
+    <p class="rail-title">GovGig</p>
+    <nav class="rail-nav" aria-label="Sections"></nav>
+  </aside>
+
   <main class="cs">
+    <div class="part" id="overview" data-label="Overview" data-sub="Role, timeline and the short version">
     <section class="cs-hero">
       <p class="eyebrow">Mobcoder x GovGig · Lead Product Designer</p>
       <h1>A digital war chest for contractors with high demand workloads</h1>
@@ -88,10 +94,11 @@
         <dd>An end-to-end construction management platform currently in it's seed stage, gaining users month over month.</dd>
       </dl>
     </section>
+    </div>
 
     <!-- ============ PROBLEM ============ -->
+    <div class="part" id="problem" data-label="Problem" data-sub="What contractors deal with day to day">
     <section class="cs-research">
-      <p class="eyebrow">Problem</p>
       <h2>When I started on GovGig I asked, <strong>How do current day-to-day operations look like?</strong></h2>
       <p class="lead">Stakeholder workshops showed me that…</p>
       <ol>
@@ -100,7 +107,9 @@
         <li>Evolving industry needs called for scalable solutions.</li>
       </ol>
     </section>
+    </div>
 
+    <div class="part" id="role" data-label="My role" data-sub="What I owned and what I shared" data-block>
     <div data-block>
       <section class="cs-text">
         <h2>What I was responsible for</h2>
@@ -122,10 +131,11 @@
         </div>
       </section>
     </div>
+    </div>
 
     <!-- ============ ACTION: process ============ -->
+    <div class="part" id="approach" data-label="Approach" data-sub="Listen, map, prototype, ship">
     <section class="cs-text">
-      <p class="eyebrow">Action</p>
       <h2>How I approached it</h2>
     </section>
     <section class="cards-4" aria-label="Design process">
@@ -150,8 +160,10 @@
         <p>Weekly standups and dev-ready handoffs.</p>
       </div>
     </section>
+    </div>
 
     <!-- ============ ACTION: finding → decision → feature ============ -->
+    <div class="part" id="features" data-label="Findings to features" data-sub="Three findings and what they became">
     <section class="cs-text">
       <h2>From findings to features</h2>
     </section>
@@ -215,10 +227,11 @@
         </figure>
       </div>
     </section>
+    </div>
 
     <!-- ============ ACTION: deep dive ============ -->
+    <div class="part" id="submittal-register" data-label="Submittal Register" data-sub="Catching risks before they slip">
     <section class="cs-text">
-      <p class="eyebrow">Deep dive</p>
       <h2>Submittal Register: catching risks before they slip</h2>
       <p>Submittals lived in spreadsheets and emails, and the first attempt to design the Submittal Register was hard to use. The redesign flags risks and approval deadlines up front.</p>
     </section>
@@ -233,7 +246,7 @@
     <section class="demo-box" aria-labelledby="demo-caption">
       <figure>
         <div data-submittal-demo></div>
-        <figcaption id="demo-caption"><span>After: try the Submittal Register</span><span class="demo-tag">Interactive</span></figcaption>
+        <figcaption id="demo-caption"><span>After: try the Submittal Register</span><span class="demo-tag">Interactive</span> <button type="button" class="demo-open">Open larger</button></figcaption>
       </figure>
     </section>
 
@@ -253,10 +266,11 @@
         </article>
       </section>
     </div>
+    </div>
 
     <!-- ============ ACTION: AI ============ -->
+    <div class="part" id="ai" data-label="Designing with AI" data-sub="Help inside the workflow, not on top">
     <section class="cs-text">
-      <p class="eyebrow">Designing with AI</p>
       <h2>AI that fits into the workflow, not on top of it</h2>
       <p>AI where the work already happens, with a person in charge of every decision.</p>
     </section>
@@ -282,10 +296,11 @@
         <figcaption>Specification validation agent</figcaption>
       </figure>
     </section>
+    </div>
 
     <!-- ============ RESULTS ============ -->
+    <div class="part" id="results" data-label="Results" data-sub="The impact so far">
     <section class="cs-text">
-      <p class="eyebrow">Results</p>
       <h2>The impact so far</h2>
       <p>Seed stage, gaining users month over month.</p>
     </section>
@@ -302,10 +317,11 @@
         <footer><span class="tbd">[Name, role, company]</span></footer>
       </blockquote>
     </section>
+    </div>
 
     <!-- ============ REFLECTION ============ -->
+    <div class="part" id="reflection" data-label="Reflection" data-sub="What I learned">
     <section class="cs-text">
-      <p class="eyebrow">Reflection</p>
       <h2>What I learned</h2>
       <p>Familiar beats novel for experts: trust first, new features second.</p>
       <p data-block><span class="tbd">[One lesson from leading a team of 2]</span></p>
@@ -314,6 +330,7 @@
         <p><span class="tbd">[What you'd design or measure next]</span></p>
       </div>
     </section>
+    </div>
 
     <nav class="next-project" aria-label="Next project">
       <a href="akari.html">

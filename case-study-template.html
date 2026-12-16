@@ -18,7 +18,7 @@
     if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.documentElement.classList.add('draft');
   </script>
 </head>
-<body class="plain">
+<body class="plain split">
   <header class="nav-wrap">
     <nav class="nav">
       <a href="index.html" class="nav-avatar" aria-label="Home">
@@ -42,7 +42,13 @@
     </nav>
   </header>
 
+  <aside class="rail">
+    <p class="rail-title">[Project name]</p>
+    <nav class="rail-nav" aria-label="Sections"></nav>
+  </aside>
+
   <main class="cs">
+    <div class="part" id="overview" data-label="Overview" data-sub="Role, timeline and the short version">
     <section class="cs-hero">
       <p class="eyebrow"><span class="tbd">[Client]</span> · <span class="tbd">[Your role]</span></p>
       <h1><span class="tbd">[Outcome in one line: what changed, and for whom]</span></h1>
@@ -75,9 +81,10 @@
     </section>
 
     <aside class="note"><b>Most people only read this far.</b> It has to make sense without the rest of the page. Aim for one sentence per row.</aside>
+    </div>
 
-    <section class="cs-text" id="solution">
-      <p class="eyebrow">Solution</p>
+    <div class="part" id="solution" data-label="Final product" data-sub="What it looks like">
+    <section class="cs-text">
       <h2>The final product</h2>
       <p><span class="tbd">[One sentence on what they are about to see]</span></p>
     </section>
@@ -103,9 +110,10 @@
     </section>
 
     <aside class="note"><b>Show the work before the process.</b> Visual craft is judged first. Two or three strong screens beat a gallery. A 10-second screen recording works well here.</aside>
+    </div>
 
-    <section class="cs-text" id="problem">
-      <p class="eyebrow">Problem</p>
+    <div class="part" id="problem" data-label="Problem" data-sub="Who it hurt and why it mattered">
+    <section class="cs-text">
       <h2>The problem</h2>
       <p><span class="tbd">[Who the users are and what they were trying to do]</span></p>
       <p><span class="tbd">[What was going wrong, with evidence: a quote, a support count, a drop-off rate]</span></p>
@@ -113,7 +121,9 @@
     </section>
 
     <aside class="note"><b>Reviewers check that you can frame a problem.</b> Name the business goal as well as the user need, and say what was out of scope.</aside>
+    </div>
 
+    <div class="part" id="role" data-label="My role" data-sub="What I owned and what I shared" data-block>
     <div data-block>
       <section class="cs-text">
         <h2>What I was responsible for</h2>
@@ -138,16 +148,18 @@
     </div>
 
     <aside class="note"><b>“We” is the most common reason for a follow-up question.</b> Be exact about your part. Sharing credit reads as senior.</aside>
+    </div>
 
-    <section class="cs-text" id="research">
-      <p class="eyebrow">Research</p>
+    <div class="part" id="research" data-label="Research" data-sub="What we learned">
+    <section class="cs-text">
       <h2>What we learned</h2>
       <p><span class="tbd">[Method, number of participants, and when]</span></p>
       <p><span class="tbd">[The finding that surprised you, and the ones that shaped the design]</span></p>
     </section>
+    </div>
 
-    <section class="cs-text" id="decisions">
-      <p class="eyebrow">Decisions</p>
+    <div class="part" id="decisions" data-label="Decisions" data-sub="The calls that mattered">
+    <section class="cs-text">
       <h2>The decisions that mattered</h2>
     </section>
 
@@ -182,16 +194,18 @@
     </section>
 
     <aside class="note"><b>This is the section that gets you hired.</b> It shows how you think. Two decisions in depth are better than six in passing, and the trade-off is what interviewers ask about.</aside>
+    </div>
 
+    <div class="part" id="iteration" data-label="Iteration" data-sub="What didn’t work">
     <section class="cs-text">
-      <p class="eyebrow">Iteration</p>
       <h2>What didn’t work</h2>
       <p><span class="tbd">[An idea that failed in testing or got cut, and what you changed]</span></p>
       <p><span class="tbd">[Add the before and after screens here]</span></p>
     </section>
+    </div>
 
-    <section class="cs-text" id="results">
-      <p class="eyebrow">Results</p>
+    <div class="part" id="results" data-label="Results" data-sub="What changed">
+    <section class="cs-text">
       <h2>What changed</h2>
       <p><span class="tbd">[Where the product is now]</span></p>
     </section>
@@ -207,14 +221,16 @@
     </div>
 
     <aside class="note"><b>No metrics? Don’t invent any.</b> Use what you can defend: usability results, a stakeholder quote, what shipped, or what you would have measured.</aside>
+    </div>
 
-    <section class="cs-text" id="reflection">
-      <p class="eyebrow">Reflection</p>
+    <div class="part" id="reflection" data-label="Reflection" data-sub="What I’d do differently">
+    <section class="cs-text">
       <h2>What I’d do differently</h2>
       <p><span class="tbd">[One honest lesson about the design]</span></p>
       <p><span class="tbd">[One about working with the team]</span></p>
       <p><span class="tbd">[What you would do next]</span></p>
     </section>
+    </div>
 
     <nav class="next-project" aria-label="Next project">
       <a href="govgig.html">
