@@ -110,6 +110,87 @@ a { color: inherit; text-decoration: none; }
 .hero p a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
 .hero p a:hover { text-decoration-thickness: 2px; }
 
+/* Stickers: cut-out objects that sway gently, drift with the pointer and grow a little on hover.
+   --u is the sticker scale; --w each one's width; --tilt its resting angle. */
+.stickers {
+  --u: clamp(0.54px, 0.19vw - 0.04px, 1.1px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 36px;
+  pointer-events: none;
+}
+.sticker {
+  flex: none;
+  width: calc(var(--w) * var(--u));
+  margin: 0 calc(-3 * var(--u));
+  translate: calc(var(--px, 0) * var(--depth, 8px)) calc(var(--py, 0) * var(--depth, 8px));
+  transition: translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: sticker-sway var(--sway, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  rotate: var(--tilt, 0deg);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22)) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
+  transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+  user-select: none;
+}
+@media (hover: hover) {
+  .sticker:hover { z-index: 1; }
+  .sticker img:hover { scale: 1.08; rotate: calc(var(--tilt, 0deg) + 4deg); }
+}
+@keyframes sticker-sway {
+  from { transform: translateY(-3px) rotate(-1.6deg); }
+  to { transform: translateY(3px) rotate(1.6deg); }
+}
+
+.sticker--racket { --w: 44; --tilt: -12deg; --sway: 8s; --delay: -2s; }
+.sticker--goggles { --w: 98; --tilt: 6deg; --sway: 7s; --delay: -5s; --depth: 12px; }
+.sticker--figma { --w: 52; --tilt: 8deg; --sway: 6s; --delay: -1s; --depth: 5px; }
+.sticker--skis { --w: 17; --tilt: 12deg; --sway: 9s; --delay: -6s; margin: 0 calc(4 * var(--u)); }
+.sticker--golf-ball { --w: 58; --tilt: -8deg; --sway: 6.5s; --delay: -3s; --depth: 16px; }
+.sticker--codex { --w: 52; --tilt: -7deg; --sway: 7.5s; --delay: -4s; --depth: 5px; }
+.sticker--putter { --w: 88; --tilt: -4deg; --sway: 8.5s; --delay: -1.5s; --depth: 12px; }
+.sticker--claude { --w: 52; --tilt: -9deg; --sway: 7s; --delay: -2.5s; --depth: 6px; }
+.sticker--jira { --w: 48; --tilt: 10deg; --sway: 6s; --delay: -4.5s; --depth: 5px; }
+
+@media (min-width: 720px) and (max-width: 1199px) {
+  .stickers { gap: calc(14 * var(--u)); }
+}
+@media (min-width: 1200px) {
+  .home { position: relative; }
+  .stickers {
+    --u: clamp(0.8px, 0.0694vw, 1.25px);
+    --margin: calc((100% - 1024px) / 2); /* the empty space beside the page column */
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    overflow: clip;
+  }
+  /* Centred in a margin, then nudged by --dx */
+  .sticker { position: absolute; top: var(--y); margin: 0; }
+  .sticker--racket, .sticker--figma, .sticker--skis, .sticker--claude { left: calc(var(--margin) / 2 - var(--w) * var(--u) / 2 + var(--dx, 0) * var(--u)); }
+  .sticker--codex, .sticker--putter, .sticker--jira { right: calc(var(--margin) / 2 - var(--w) * var(--u) / 2 + var(--dx, 0) * var(--u)); }
+
+  .sticker--racket { --w: 128; --y: 150px; left: min(var(--margin) / 2 - 64 * var(--u), var(--margin) - 168 * var(--u)); } /* never reaches the intro text */
+  .sticker--figma { --w: 96; --y: 530px; --dx: 26; }
+  .sticker--skis { margin: 0; --w: 58; --y: 690px; --dx: -10; }
+  .sticker--claude { --w: 100; --y: 1190px; --dx: 10; }
+  .sticker--goggles { --w: 240; --y: 190px; left: calc(50% + 180px); }
+  .sticker--golf-ball { --w: 112; --y: 216px; left: calc(50% + 180px + 252 * var(--u)); }
+  .sticker--codex { --w: 104; --y: 400px; --dx: 12; }
+  .sticker--putter { --w: 176; --y: 600px; }
+  .sticker--jira { --w: 96; --y: 860px; --dx: -14; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker { animation: none; translate: none; }
+  .sticker img { transition: none; }
+}
+
 /* Projects: a 2 x 2 grid. On devices that can hover, the spec sits over a blurred card */
 .projects {
   display: grid;
