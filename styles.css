@@ -23,14 +23,14 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
-/* Nav */
+/* Nav: the same bar on every page (Figma "Homepage – Desktop") */
 .nav-wrap {
   position: sticky;
-  top: 18px;
+  top: 24px;
   z-index: 10;
   display: flex;
   justify-content: center;
-  padding: 0 16px;
+  padding: 0 24px;
 }
 
 .nav {
@@ -38,14 +38,15 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 610px;
+  max-width: 1024px;
   padding: 12px 24px;
   background: rgba(255, 255, 255, 0.94);
   border-radius: 22px;
   box-shadow: 0 10px 28px rgba(20, 33, 61, 0.12);
 }
 
-.nav-avatar { display: block; border-radius: 50%; }
+.nav-avatar { display: flex; align-items: center; gap: 16px; border-radius: 32px; }
+.nav-name { font-family: Inter, sans-serif; font-size: 24px; line-height: 1.2; color: #000; white-space: nowrap; }
 .nav-avatar img { border: 2px solid var(--gold); background: #fff; }
 .nav-avatar img {
   display: block;
@@ -76,11 +77,7 @@ a { color: inherit; text-decoration: none; }
 .nav-links a:not(.icon):hover { opacity: 1; text-decoration-color: var(--gold); }
 .nav-links .icon { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; }
 
-/* Homepage (Figma "Homepage – Desktop"): a 1024px column with the name in the nav */
-.home .nav-wrap { top: 24px; padding: 0 24px; }
-.home .nav { max-width: 1024px; }
-.home .nav-avatar { display: flex; align-items: center; gap: 16px; border-radius: 32px; }
-.nav-name { font-family: Inter, sans-serif; font-size: 24px; line-height: 1.2; color: #000; white-space: nowrap; }
+/* Homepage: a 1024px column */
 .home main { max-width: 1072px; margin: 0 auto; padding: 0 24px; }
 
 /* Hero */
@@ -473,7 +470,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 600px) {
-  .home .nav-wrap { top: 16px; padding: 0 16px; }
+  .nav-wrap { top: 16px; padding: 0 16px; }
   .home main { padding: 0 16px; }
   .nav { padding: 10px 16px; }
   .nav-avatar img { width: 52px; height: 52px; }

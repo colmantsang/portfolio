@@ -816,7 +816,7 @@ html:not(.draft) .note { display: none !important; }
   .rail {
     --muted: #6b6b6b;
     position: fixed;
-    top: 146px;
+    top: 152px;
     bottom: 24px;
     left: clamp(28px, 2.8vw, 48px);
     z-index: 5;
@@ -833,7 +833,7 @@ html:not(.draft) .note { display: none !important; }
   .rail .cs-tabs button { flex: 1 0 auto; padding: 8px; border-radius: 10px; font-size: 14px; white-space: nowrap; }
 
   /* Content column: everything shares one left edge */
-  .split .cs { margin-left: var(--rail); padding: 58px clamp(32px, 4.5vw, 72px) 96px; }
+  .split .cs { margin-left: var(--rail); padding: 64px clamp(32px, 4.5vw, 72px) 96px; }
   .split .cs > *, .split .part > * { max-width: 1080px; }
   .split :is(.cs-hero, .cs-summary, .cs-research, .cs-text, .cs-showcase, .cs-wide, .facts, .features, .cards-3, .cards-4,
     .stats, .quote, .callout, .fdf, .tour, .owned, .decisions, .note, .annotated, .showcase-row, .phones, .demo-box, .next-project),
@@ -876,17 +876,16 @@ html:not(.draft) .note { display: none !important; }
 }
 
 @media (max-width: 999px) {
-  html:has(.split) { scroll-padding-top: 196px; }
+  html:has(.split) { scroll-padding-top: 202px; }
   /* Only the strip of names is pinned, just under the site nav; Ontario's project switch scrolls away */
   .rail { --muted: #6b6b6b; display: contents; }
-  .rail-nav { position: sticky; top: 114px; z-index: 9; display: flex; max-width: 610px; margin: 26px 16px 0; padding: 6px 12px 10px; border-radius: 22px; background: #fff; box-shadow: 0 10px 28px rgba(20, 33, 61, 0.12); overflow-x: auto; scrollbar-width: none; }
-  @media (min-width: 642px) { .rail-nav { margin-inline: auto; } }
+  .rail-nav { position: sticky; top: 120px; z-index: 9; display: flex; max-width: 1024px; margin: 32px 24px 0; padding: 6px 12px 10px; border-radius: 22px; background: #fff; box-shadow: 0 10px 28px rgba(20, 33, 61, 0.12); overflow-x: auto; scrollbar-width: none; }
   .rail-nav::-webkit-scrollbar { display: none; }
   .rail-nav a { flex: none; padding: 8px 12px 10px; font-size: 16px; white-space: nowrap; }
   .rail-nav a::before { inset: auto 0 0; height: 1px; }
   .rail-nav a[aria-current]::before { height: 3px; }
-  .rail .cs-tabs { width: auto; max-width: 610px; margin: 34px 16px 0; }
-  @media (min-width: 642px) { .rail .cs-tabs { margin-inline: auto; width: 610px; } }
+  .rail .cs-tabs { width: auto; max-width: 610px; margin: 40px 24px 0; }
+  @media (min-width: 658px) { .rail .cs-tabs { margin-inline: auto; width: 610px; } }
   .split .part { margin-top: 72px; }
   .split .cs-hero { margin-top: 40px; }
   .split .part > .cs-text:first-child, .split .part > .cs-research:first-child { margin-top: 0; }
@@ -894,8 +893,9 @@ html:not(.draft) .note { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html:has(.split) { scroll-behavior: auto; } .rail-nav a { transition: none; } }
 /* The site nav is 16px shorter on phones (styles.css), so the strip sits closer */
 @media (max-width: 600px) {
-  html:has(.split) { scroll-padding-top: 180px; }
-  .rail-nav { top: 98px; }
+  html:has(.split) { scroll-padding-top: 178px; }
+  .rail-nav { top: 96px; margin: 24px 16px 0; }
+  .rail .cs-tabs { margin: 32px 16px 0; }
 }
 
 /* ==== Visual-first sections (govgig.html) ==== */
