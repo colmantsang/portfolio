@@ -241,6 +241,37 @@ a { color: inherit; text-decoration: none; }
 .experience li b { display: block; font-weight: 700; }
 .experience li span { display: block; color: #757575; }
 
+/* Hovering a pill shows a screenshot of that company's site, framed like the event photos.
+   photos.js drops it below the pill, or nudges it sideways, when there isn't room. */
+.exp-site { display: none; }
+@media (hover: hover) {
+  .experience li { position: relative; transition: border-color 0.2s; }
+  .experience li:hover { border-color: var(--gold); }
+  .exp-site {
+    position: absolute;
+    z-index: 8;
+    bottom: calc(100% + 12px);
+    left: calc(50% + var(--nudge, 0px));
+    display: block;
+    width: 336px;
+    height: auto;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(20, 33, 61, 0.2);
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
+    pointer-events: none;
+  }
+  .exp-site.is-below { bottom: auto; top: calc(100% + 12px); transform: translate(-50%, -8px); }
+  .experience li:hover .exp-site { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+}
+@media (hover: hover) and (max-width: 420px) { .exp-site { display: none; } }
+@media (prefers-reduced-motion: reduce) { .exp-site { transition: none; } }
+
 /* Events: fanned photo stacks; photos.js turns them with the arrows */
 .events { margin-bottom: 64px; }
 .events h2 { text-align: center; }
