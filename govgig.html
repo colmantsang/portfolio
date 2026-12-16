@@ -67,7 +67,10 @@
 
     <section class="demo-box" aria-labelledby="demo-caption">
       <figure>
-        <div data-submittal-demo></div>
+        <div class="demo-live">
+          <button type="button" class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <div class="demo-screen"><iframe src="demo/submittal-register.html" title="Interactive Submittal Register prototype: summary and table views"></iframe></div>
+        </div>
         <figcaption id="demo-caption"><span>Try it: the Submittal Register I redesigned</span><span class="demo-tag">Interactive</span> <button type="button" class="demo-open">Open larger</button></figcaption>
       </figure>
     </section>
@@ -267,7 +270,6 @@
   <script src="about.js"></script>
   <script src="case-study.js"></script>
   <script src="lightbox.js"></script>
-  <script src="submittal-demo-icons.js"></script>
   <script src="submittal-demo.js"></script>
 </body>
 </html>
