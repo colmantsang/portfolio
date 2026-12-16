@@ -180,7 +180,6 @@ a { color: inherit; text-decoration: none; }
   .spec { padding: 16px 4px 0; }
   .spec p { color: #757575; margin-bottom: 12px; }
 }
-.card--soon { cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   .art > *, .art::after, .spec { transition: none; }

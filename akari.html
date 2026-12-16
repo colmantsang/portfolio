@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akari · Colman’s Portfolio</title>
+  <meta name="description" content="Akari case study: an AI idea studio that helps science, health and wellness creators turn research into content.">
+  <link rel="icon" href="assets/avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;700&family=Inter:wght@500&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="about.css">
+  <script>
+    // Draft view (placeholders visible) on localhost or with ?draft; see case-study.css
+    if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.documentElement.classList.add('draft');
+  </script>
+</head>
+<body class="plain">
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a href="index.html" class="nav-avatar" aria-label="Home">
+        <img src="assets/avatar.png" alt="Colman" width="64" height="64">
+      </a>
+      <div class="nav-links">
+        <a href="#about" data-about>About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="mailto:kolmantsang@gmail.com" class="icon" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4.75" y="5.75" width="14.5" height="12.5" rx="2"/>
+            <path d="M5.5 6.5 12 12.25 18.5 6.5"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/colman-tsang/" class="icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="cs">
+    <section class="cs-hero">
+      <p class="eyebrow">Akari · Science to People</p>
+      <h1>From peer-reviewed research to a ready-to-post script, on one screen</h1>
+      <p class="lead">Akari is an AI idea studio for science, health and wellness creators. Ask a question, get an answer with its sources, and turn it into a script, caption or chart.</p>
+    </section>
+
+    <section class="facts" aria-label="Project facts">
+      <dl>
+        <div data-block><dt>Role</dt><dd><span class="tbd">[Your title on Akari]</span></dd></div>
+        <div data-block><dt>Timeline</dt><dd>Jan – Jun 2025</dd></div>
+        <div data-block><dt>Client</dt><dd>Science to People, a nonprofit</dd></div>
+        <div data-block><dt>Team</dt><dd><span class="tbd">[Designers, engineers, PM]</span></dd></div>
+        <div data-block><dt>Platform</dt><dd>Web app</dd></div>
+        <div data-block><dt>Status</dt><dd>Closed beta</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-summary" aria-label="Quick summary">
+      <div class="cs-summary-head">
+        <span>Quick-summary</span>
+        <span class="muted">30-sec read</span>
+      </div>
+      <dl>
+        <div data-block><dt>The Issue</dt><dd>Creators need to post fast, but checking health claims against real research is slow.</dd></div>
+        <div data-block><dt>My Job</dt><dd><span class="tbd">[What you personally drove, in one sentence]</span></dd></div>
+        <div data-block><dt>My deliverables</dt><dd><span class="tbd">[Confirm: usability testing, prototypes, design system, build QA]</span></dd></div>
+        <div data-block><dt>Results</dt><dd>A working product in closed beta, with a waitlist open to creators.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-text" id="solution">
+      <p class="eyebrow">Solution</p>
+      <h2>Research on the left, studio on the right</h2>
+      <p>Every screen below keeps the sourced answer in view while the creator works.</p>
+    </section>
+
+    <section class="tour" aria-label="Akari product tour">
+      <div class="tour-tabs" role="tablist" aria-label="Akari product tour">
+        <button type="button" role="tab" id="tour-tab-1" aria-controls="tour-1">Content Studio</button>
+        <button type="button" role="tab" id="tour-tab-2" aria-controls="tour-2">Design Studio</button>
+        <button type="button" role="tab" id="tour-tab-3" aria-controls="tour-3">Canvas</button>
+      </div>
+      <figure role="tabpanel" id="tour-1" aria-labelledby="tour-tab-1">
+        <button type="button" class="zoom" data-full="assets/akari/content-studio.jpg" aria-label="Enlarge: Content Studio"><img src="assets/akari/content-studio.jpg" alt="Akari Content Studio: a cited answer beside an editable video script, with an AI menu offering Re-Phrase, Shorten and Elaborate"></button>
+        <figcaption>Scripts arrive with timestamps. Select any line to rephrase, shorten or elaborate it, or to fact-check it.</figcaption>
+      </figure>
+      <figure role="tabpanel" id="tour-2" aria-labelledby="tour-tab-2">
+        <button type="button" class="zoom" data-full="assets/akari/design-studio.jpg" aria-label="Enlarge: Design Studio"><img src="assets/akari/design-studio.jpg" alt="Akari Design Studio: a generated line chart with controls for colour, title position and scale"></button>
+        <figcaption>Charts are generated from the same conversation, then styled with the creator’s saved brand identity.</figcaption>
+      </figure>
+      <figure role="tabpanel" id="tour-3" aria-labelledby="tour-tab-3">
+        <button type="button" class="zoom" data-full="assets/akari/studio-overview.jpg" aria-label="Enlarge: Canvas"><img src="assets/akari/studio-overview.jpg" alt="Akari canvas zoomed out to show several pieces of content at once"></button>
+        <figcaption>Zoom out to see every script, caption and visual for a topic together.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-text" id="problem">
+      <p class="eyebrow">Problem</p>
+      <h2>Fast content and careful science pull against each other</h2>
+      <p>Science to People, the nonprofit behind Akari, builds tools that help communicators find and verify evidence. It <a href="https://www.sciencetopeople.org/" target="_blank" rel="noopener">cites NIH figures</a> that up to 87% of health-related social posts contain inaccurate information.</p>
+      <p>Akari’s creators had to find a study, check it, and rewrite it for each channel. The product had to make the accurate route the quick one.</p>
+    </section>
+
+    <section class="cs-text" data-block>
+      <h2>Who we designed for</h2>
+      <p><span class="tbd">[Who the creators were, how you reached them, and a quote or habit that stuck with you]</span></p>
+    </section>
+
+    <div data-block>
+      <section class="cs-text">
+        <h2>What I was responsible for</h2>
+      </section>
+      <section class="owned" aria-label="Responsibilities">
+        <div>
+          <h3>I owned</h3>
+          <ul>
+            <li><span class="tbd">[e.g. the studio workspace and its components]</span></li>
+            <li><span class="tbd">[e.g. the design audit of the build]</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Shared with the team</h3>
+          <ul>
+            <li><span class="tbd">[Who planned and ran the usability tests]</span></li>
+            <li><span class="tbd">[What engineering, the PM or the client decided]</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="cs-text" id="research">
+      <p class="eyebrow">Research</p>
+      <h2>Two directions, tested with users</h2>
+      <p>Usability testing in Maze began in March 2025. Direction A gave creation its own page. Direction B put the chat and the studio side by side.</p>
+      <p data-block><span class="tbd">[How many people took part in each test, and how you recruited them]</span></p>
+    </section>
+
+    <section class="features pair">
+      <figure class="feature">
+        <button type="button" class="zoom" data-full="assets/akari/test-a.jpg" aria-label="Enlarge: Heatmap of Direction A, a separate creator studio"><img src="assets/akari/test-a.jpg" alt="Heatmap of Direction A, a separate creator studio"></button>
+        <figcaption><strong>A: separate studio.</strong> People liked how quickly it generated content, but couldn’t tell what the plus, star and “swirly” icons did.</figcaption>
+      </figure>
+      <figure class="feature">
+        <button type="button" class="zoom" data-full="assets/akari/test-b-split.jpg" aria-label="Enlarge: Heatmap of Direction B, with chat and studio side by side"><img src="assets/akari/test-b-split.jpg" alt="Heatmap of Direction B, with chat and studio side by side"></button>
+        <figcaption><strong>B: side by side.</strong> People said having everything in one place was easier, but mixed up “Edit in Studio” and “Create”.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-text" id="decisions">
+      <p class="eyebrow">Decisions</p>
+      <h2>From findings to the final design</h2>
+    </section>
+
+    <section class="decisions" aria-label="Key decisions">
+      <article class="decision">
+        <h3>Keep research and creation on one screen</h3>
+        <dl>
+          <div data-block><dt>What we saw</dt><dd>In B, people didn’t have to move between sections to finish a task.</dd></div>
+          <div data-block><dt>What changed</dt><dd>The answer stays on the left while the studio opens on the right. Either side can be minimized.</dd></div>
+          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What the split view cost: space, small screens, complexity]</span></dd></div>
+        </dl>
+      </article>
+      <article class="decision">
+        <h3>Name each space after its job</h3>
+        <dl>
+          <div data-block><dt>What we saw</dt><dd>“Edit in Studio” and “Create” sounded like the same thing.</dd></div>
+          <div data-block><dt>What changed</dt><dd>Two named, colour-coded spaces: a blue Content Studio for words and a pink Design Studio for visuals.</dd></div>
+          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[Why two studios and not one, and what you ruled out]</span></dd></div>
+        </dl>
+      </article>
+      <article class="decision">
+        <h3>Put sources next to the claim</h3>
+        <dl>
+          <div data-block><dt>What we saw</dt><dd>People tended to skip the sources in A. In B, they noticed citations placed directly below the answer.</dd></div>
+          <div data-block><dt>What changed</dt><dd>Numbered citations sit inside the answer, and any line of a script can be fact-checked.</dd></div>
+          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[e.g. more visual noise in the answer]</span></dd></div>
+        </dl>
+      </article>
+      <article class="decision">
+        <h3>Stop hiding the charts</h3>
+        <dl>
+          <div data-block><dt>What we saw</dt><dd>Graphs were nested several steps deep, and people wanted them from the main workspace.</dd></div>
+          <div data-block><dt>What changed</dt><dd>“Create Figures” is the first button in the Design Studio.</dd></div>
+          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What moved down the list to make room]</span></dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="cs-text">
+      <p class="eyebrow">Iteration</p>
+      <h2>Where it started, and what was built</h2>
+      <p>The product began as VeriSci.AI. Akari gave creators their own brand and a simpler starting point: one question, “what do you want to create today?”</p>
+    </section>
+
+    <section class="features pair">
+      <figure class="feature">
+        <button type="button" class="zoom" data-full="assets/akari/before-home.jpg" aria-label="Enlarge: Earlier VeriSci.AI home page"><img src="assets/akari/before-home.jpg" alt="Earlier VeriSci.AI home page"></button>
+        <figcaption><strong>Earlier:</strong> a welcome page with four routes and tabs of suggested questions.</figcaption>
+      </figure>
+      <figure class="feature">
+        <button type="button" class="zoom" data-full="assets/akari/built-home.jpg" aria-label="Enlarge: Akari home page as built"><img src="assets/akari/built-home.jpg" alt="Akari home page as built"></button>
+        <figcaption><strong>Built:</strong> one prompt box first, with shortcuts and trending topics below.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-text">
+      <h2>Closing the gap between design and build</h2>
+      <p>Once the product was coded, seven areas were audited against Figma: studio, library, analytics, topics, vibes, history and settings. Notes ranged from a wrong button blue (#3B82F6 in the build, #0275DE in the design) to menus that were cut off.</p>
+    </section>
+
+    <section class="features pair">
+      <figure class="feature">
+        <button type="button" class="zoom" data-full="assets/akari/built-vibes.jpg" aria-label="Enlarge: Akari Vibes page as built"><img src="assets/akari/built-vibes.jpg" alt="Akari Vibes page as built"></button>
+        <figcaption><strong>Vibes</strong> save a creator’s tone, audience and brand for reuse.</figcaption>
+      </figure>
+      <figure class="feature">
+        <button type="button" class="zoom" data-full="assets/akari/built-analytics.jpg" aria-label="Enlarge: Akari analytics page as built"><img src="assets/akari/built-analytics.jpg" alt="Akari analytics page as built"></button>
+        <figcaption><strong>Analytics</strong> suggest what to make next from past topics.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-text" id="results">
+      <p class="eyebrow">Results</p>
+      <h2>In closed beta</h2>
+      <p>Akari is live with a limited group, and <a href="https://www.tryakari.com/" target="_blank" rel="noopener">creators can join the waitlist</a>.</p>
+    </section>
+
+    <div data-block>
+      <section class="stats" aria-label="Key results">
+        <div class="stat"><b><span class="tbd">[XX]</span></b><span>creators in the beta</span></div>
+        <div class="stat"><b><span class="tbd">[XX]</span></b><span>on the waitlist</span></div>
+        <div class="stat"><b><span class="tbd">[XX%]</span></b><span>finished the key task after the redesign</span></div>
+        <div class="stat"><b><span class="tbd">[X]</span></b><span>pieces of content created</span></div>
+      </section>
+      <section class="cs-text" style="margin-top:24px"><p><span class="tbd">[How and when these were measured. Delete any tile you can’t back up]</span></p></section>
+    </div>
+
+    <section class="cs-text" id="reflection" data-block>
+      <p class="eyebrow">Reflection</p>
+      <h2>What I learned</h2>
+      <p><span class="tbd">[One lesson about designing AI tools people can trust]</span></p>
+      <p><span class="tbd">[What you would test or change next]</span></p>
+    </section>
+
+    <nav class="next-project" aria-label="Next project">
+      <a href="ontario.html">
+        <span><small>Next project: Government of Ontario</small><b>Interface systems for employment and training services</b></span>
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <script src="about.js"></script>
+  <script src="lightbox.js"></script>
+  <script src="case-study.js"></script>
+</body>
+</html>

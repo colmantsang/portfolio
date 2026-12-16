@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study template</title>
+  <meta name="description" content="Blank case study template.">
+  <link rel="icon" href="assets/avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;700&family=Inter:wght@500&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="about.css">
+  <meta name="robots" content="noindex">
+  <script>
+    // Draft view (placeholders visible) on localhost or with ?draft; see case-study.css
+    if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.documentElement.classList.add('draft');
+  </script>
+</head>
+<body class="plain">
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a href="index.html" class="nav-avatar" aria-label="Home">
+        <img src="assets/avatar.png" alt="Colman" width="64" height="64">
+      </a>
+      <div class="nav-links">
+        <a href="#about" data-about>About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="mailto:kolmantsang@gmail.com" class="icon" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4.75" y="5.75" width="14.5" height="12.5" rx="2"/>
+            <path d="M5.5 6.5 12 12.25 18.5 6.5"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/colman-tsang/" class="icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="cs">
+    <section class="cs-hero">
+      <p class="eyebrow"><span class="tbd">[Client]</span> · <span class="tbd">[Your role]</span></p>
+      <h1><span class="tbd">[Outcome in one line: what changed, and for whom]</span></h1>
+      <p class="lead"><span class="tbd">[One or two sentences: what the product is, who uses it, and what they can do now]</span></p>
+    </section>
+
+    <aside class="note"><b>The first 10 seconds.</b> Reviewers decide here whether to keep reading. Lead with the result, not “Redesigning the X app”.</aside>
+
+    <section class="facts" aria-label="Project facts">
+      <dl>
+        <div data-block><dt>Role</dt><dd><span class="tbd">[Title]</span></dd></div>
+        <div data-block><dt>Timeline</dt><dd><span class="tbd">[Month year to month year]</span></dd></div>
+        <div data-block><dt>Team</dt><dd><span class="tbd">[e.g. 2 designers, 4 engineers, 1 PM]</span></dd></div>
+        <div data-block><dt>Platform</dt><dd><span class="tbd">[Web, iOS…]</span></dd></div>
+        <div data-block><dt>Status</dt><dd><span class="tbd">[Shipped, beta, handed off]</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-summary" aria-label="Quick summary">
+      <div class="cs-summary-head">
+        <span>Quick-summary</span>
+        <span class="muted">30-sec read</span>
+      </div>
+      <dl>
+        <div data-block><dt>The Issue</dt><dd><span class="tbd">[User problem and what it cost the business]</span></dd></div>
+        <div data-block><dt>My Job</dt><dd><span class="tbd">[What you personally drove]</span></dd></div>
+        <div data-block><dt>My deliverables</dt><dd><span class="tbd">[Three or four at most]</span></dd></div>
+        <div data-block><dt>Results</dt><dd><span class="tbd">[Your best number, or the clearest change]</span></dd></div>
+      </dl>
+    </section>
+
+    <aside class="note"><b>Most people only read this far.</b> It has to make sense without the rest of the page. Aim for one sentence per row.</aside>
+
+    <section class="cs-text" id="solution">
+      <p class="eyebrow">Solution</p>
+      <h2>The final product</h2>
+      <p><span class="tbd">[One sentence on what they are about to see]</span></p>
+    </section>
+
+    <section class="tour" aria-label="Product tour">
+      <div class="tour-tabs" role="tablist" aria-label="Product tour">
+        <button type="button" role="tab" id="tour-tab-1" aria-controls="tour-1"><span class="tbd">[Core task]</span></button>
+        <button type="button" role="tab" id="tour-tab-2" aria-controls="tour-2"><span class="tbd">[Second flow]</span></button>
+        <button type="button" role="tab" id="tour-tab-3" aria-controls="tour-3"><span class="tbd">[Detail you are proud of]</span></button>
+      </div>
+      <figure role="tabpanel" id="tour-1" aria-labelledby="tour-tab-1">
+        <div class="ph"><span>Image or short video</span><strong>The single most important screen</strong></div>
+        <figcaption><span class="tbd">[What the user can do here that they could not do before]</span></figcaption>
+      </figure>
+      <figure role="tabpanel" id="tour-2" aria-labelledby="tour-tab-2">
+        <div class="ph"><span>Image or short video</span><strong>A supporting screen</strong></div>
+        <figcaption><span class="tbd">[Why this one matters]</span></figcaption>
+      </figure>
+      <figure role="tabpanel" id="tour-3" aria-labelledby="tour-tab-3">
+        <div class="ph"><span>Image or short video</span><strong>A state, empty screen or micro-interaction</strong></div>
+        <figcaption><span class="tbd">[The craft point you want noticed]</span></figcaption>
+      </figure>
+    </section>
+
+    <aside class="note"><b>Show the work before the process.</b> Visual craft is judged first. Two or three strong screens beat a gallery. A 10-second screen recording works well here.</aside>
+
+    <section class="cs-text" id="problem">
+      <p class="eyebrow">Problem</p>
+      <h2>The problem</h2>
+      <p><span class="tbd">[Who the users are and what they were trying to do]</span></p>
+      <p><span class="tbd">[What was going wrong, with evidence: a quote, a support count, a drop-off rate]</span></p>
+      <p><span class="tbd">[Constraints: time, tech, legal, budget]</span></p>
+    </section>
+
+    <aside class="note"><b>Reviewers check that you can frame a problem.</b> Name the business goal as well as the user need, and say what was out of scope.</aside>
+
+    <div data-block>
+      <section class="cs-text">
+        <h2>What I was responsible for</h2>
+      </section>
+      <section class="owned" aria-label="Responsibilities">
+        <div>
+          <h3>I owned</h3>
+          <ul>
+            <li><span class="tbd">[A decision that was yours]</span></li>
+            <li><span class="tbd">[A deliverable you made]</span></li>
+            <li><span class="tbd">[Something you led]</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Shared with the team</h3>
+          <ul>
+            <li><span class="tbd">[Who ran research, and your part in it]</span></li>
+            <li><span class="tbd">[What engineering or the PM decided]</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <aside class="note"><b>“We” is the most common reason for a follow-up question.</b> Be exact about your part. Sharing credit reads as senior.</aside>
+
+    <section class="cs-text" id="research">
+      <p class="eyebrow">Research</p>
+      <h2>What we learned</h2>
+      <p><span class="tbd">[Method, number of participants, and when]</span></p>
+      <p><span class="tbd">[The finding that surprised you, and the ones that shaped the design]</span></p>
+    </section>
+
+    <section class="cs-text" id="decisions">
+      <p class="eyebrow">Decisions</p>
+      <h2>The decisions that mattered</h2>
+    </section>
+
+    <section class="decisions" aria-label="Key decisions">
+      <article class="decision" data-block>
+        <h3><span class="tbd">[Decision 1, written as an action]</span></h3>
+        <dl>
+          <div data-block><dt>What we saw</dt><dd><span class="tbd">[Evidence]</span></dd></div>
+          <div data-block><dt>What I tried</dt><dd><span class="tbd">[The options you compared]</span></dd></div>
+          <div data-block><dt>What I chose</dt><dd><span class="tbd">[The call, and why]</span></dd></div>
+          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What you gave up]</span></dd></div>
+        </dl>
+      </article>
+      <article class="decision" data-block>
+        <h3><span class="tbd">[Decision 2, written as an action]</span></h3>
+        <dl>
+          <div data-block><dt>What we saw</dt><dd><span class="tbd">[Evidence]</span></dd></div>
+          <div data-block><dt>What I tried</dt><dd><span class="tbd">[The options you compared]</span></dd></div>
+          <div data-block><dt>What I chose</dt><dd><span class="tbd">[The call, and why]</span></dd></div>
+          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What you gave up]</span></dd></div>
+        </dl>
+      </article>
+      <article class="decision" data-block>
+        <h3><span class="tbd">[Decision 3, written as an action]</span></h3>
+        <dl>
+          <div data-block><dt>What we saw</dt><dd><span class="tbd">[Evidence]</span></dd></div>
+          <div data-block><dt>What I tried</dt><dd><span class="tbd">[The options you compared]</span></dd></div>
+          <div data-block><dt>What I chose</dt><dd><span class="tbd">[The call, and why]</span></dd></div>
+          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What you gave up]</span></dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <aside class="note"><b>This is the section that gets you hired.</b> It shows how you think. Two decisions in depth are better than six in passing, and the trade-off is what interviewers ask about.</aside>
+
+    <section class="cs-text">
+      <p class="eyebrow">Iteration</p>
+      <h2>What didn’t work</h2>
+      <p><span class="tbd">[An idea that failed in testing or got cut, and what you changed]</span></p>
+      <p><span class="tbd">[Add the before and after screens here]</span></p>
+    </section>
+
+    <section class="cs-text" id="results">
+      <p class="eyebrow">Results</p>
+      <h2>What changed</h2>
+      <p><span class="tbd">[Where the product is now]</span></p>
+    </section>
+
+    <div data-block>
+      <section class="stats" aria-label="Key results">
+        <div class="stat"><b><span class="tbd">[XX%]</span></b><span>task or business metric</span></div>
+        <div class="stat"><b><span class="tbd">[XX]</span></b><span>adoption or usage</span></div>
+        <div class="stat"><b><span class="tbd">[X → Y]</span></b><span>time, errors or steps, before and after</span></div>
+        <div class="stat"><b><span class="tbd">[X]</span></b><span>what shipped</span></div>
+      </section>
+      <section class="cs-text" style="margin-top:24px"><p><span class="tbd">[How it was measured, over what period]</span></p></section>
+    </div>
+
+    <aside class="note"><b>No metrics? Don’t invent any.</b> Use what you can defend: usability results, a stakeholder quote, what shipped, or what you would have measured.</aside>
+
+    <section class="cs-text" id="reflection">
+      <p class="eyebrow">Reflection</p>
+      <h2>What I’d do differently</h2>
+      <p><span class="tbd">[One honest lesson about the design]</span></p>
+      <p><span class="tbd">[One about working with the team]</span></p>
+      <p><span class="tbd">[What you would do next]</span></p>
+    </section>
+
+    <nav class="next-project" aria-label="Next project">
+      <a href="govgig.html">
+        <span><small>Next project: <span class="tbd">[Project]</span></small><b><span class="tbd">[Its headline]</span></b></span>
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <script src="about.js"></script>
+  <script src="lightbox.js"></script>
+  <script src="case-study.js"></script>
+</body>
+</html>

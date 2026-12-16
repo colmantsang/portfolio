@@ -12,6 +12,10 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="about.css">
+  <script>
+    // Draft view (placeholders visible) on localhost or with ?draft; see case-study.css
+    if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.documentElement.classList.add('draft');
+  </script>
 </head>
 <body class="plain">
   <header class="nav-wrap">
@@ -42,6 +46,16 @@
       <p class="eyebrow">Government of Ontario · Internship</p>
       <h1>Built interface systems that streamlined Ontarians' access to employment and training resources.</h1>
       <p class="lead">Ministry of Labour, Immigration, Training and Skills Development · May to August 2022</p>
+    </section>
+
+    <section class="facts" aria-label="Project facts">
+      <dl>
+        <div data-block><dt>Role</dt><dd>UX/UI Designer, intern</dd></div>
+        <div data-block><dt>Timeline</dt><dd>May – Aug 2022</dd></div>
+        <div data-block><dt>Client</dt><dd>Ministry of Labour, Ontario</dd></div>
+        <div data-block><dt>Platform</dt><dd>Mobile web, email and PowerApps</dd></div>
+        <div data-block><dt>Status</dt><dd>Handed off to development</dd></div>
+      </dl>
     </section>
 
     <figure class="cs-showcase">
@@ -164,6 +178,50 @@
         </ol>
       </section>
 
+      <div data-block>
+        <section class="cs-text">
+          <h2>What I was responsible for</h2>
+        </section>
+        <section class="owned" aria-label="Responsibilities">
+          <div>
+            <h3>I owned</h3>
+            <ul>
+              <li><span class="tbd">[e.g. the email redesign]</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Shared with the team</h3>
+            <ul>
+              <li><span class="tbd">[What Romina led]</span></li>
+              <li><span class="tbd">[What the ministry decided]</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <section class="cs-text">
+        <h2>The decisions that mattered</h2>
+      </section>
+
+      <section class="decisions" aria-label="Key decisions">
+        <article class="decision">
+          <h3>Design for the phone first</h3>
+          <dl>
+            <div data-block><dt>What we saw</dt><dd>Clients were often on the go and used phones more than computers.</dd></div>
+            <div data-block><dt>What we chose</dt><dd>A mobile-first questionnaire built from Ontario’s Design System.</dd></div>
+            <div data-block><dt>The trade-off</dt><dd><span class="tbd">[Where the design system limited you, and how you worked around it]</span></dd></div>
+          </dl>
+        </article>
+        <article class="decision">
+          <h3>One action per page</h3>
+          <dl>
+            <div data-block><dt>What we saw</dt><dd>Text-heavy messages made people miss important information.</dd></div>
+            <div data-block><dt>What we chose</dt><dd>One question at a time, with clear buttons and plainer language.</dd></div>
+            <div data-block><dt>The trade-off</dt><dd><span class="tbd">[e.g. more taps to finish; why that was worth it]</span></dd></div>
+          </dl>
+        </article>
+      </section>
+
       <section class="cs-text">
         <h2>Exploring the refreshed designs</h2>
       </section>
@@ -207,6 +265,16 @@
         <h2>The overall impact</h2>
         <p>I'm happy to say that internal management was over the moon about this re-design. The project has since shipped and been handed over to the development team, where it has been in development since I left. When the live product launches, it will help transform the experience for Ontario's employment office clients across the province.</p>
       </section>
+
+      <div data-block>
+        <section class="stats" aria-label="Key results">
+          <div class="stat"><b><span class="tbd">[XX%]</span></b><span>completion rate, before and after</span></div>
+          <div class="stat"><b><span class="tbd">[XX]</span></b><span>clients a year</span></div>
+          <div class="stat"><b><span class="tbd">[X]</span></b><span>offices using it</span></div>
+          <div class="stat"><b><span class="tbd">[X]</span></b><span>screens shipped</span></div>
+        </section>
+        <section class="cs-text" style="margin-top:24px"><p><span class="tbd">[Source, or the metric you would have tracked]</span></p></section>
+      </div>
 
       <section class="cs-text">
         <h2>Takeaways &amp; lessons learnt</h2>
@@ -324,6 +392,29 @@
       </section>
 
       <section class="cs-text">
+        <h2>The decisions that mattered</h2>
+      </section>
+
+      <section class="decisions" aria-label="Onboarding key decisions">
+        <article class="decision">
+          <h3>Let new hires explore</h3>
+          <dl>
+            <div data-block><dt>What we saw</dt><dd>The old app moved people through one linear path, with few resources.</dd></div>
+            <div data-block><dt>What I chose</dt><dd>Open navigation between the checklist, resources, support and feedback.</dd></div>
+            <div data-block><dt>The trade-off</dt><dd><span class="tbd">[e.g. less control over the order people learn in]</span></dd></div>
+          </dl>
+        </article>
+        <article class="decision">
+          <h3>Add the 100-day plan</h3>
+          <dl>
+            <div data-block><dt>What we saw</dt><dd>Some managers already onboarded people with an Excel 100-day plan.</dd></div>
+            <div data-block><dt>What I chose</dt><dd>A goals panel beside the task list that managers could change for their unit.</dd></div>
+            <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What was cut to fit it in before the internship ended]</span></dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="cs-text">
         <h2>A key feature</h2>
         <p>Managers across teams loved the idea of adding a "goals 100-day plan", which originated from an Excel worksheet used previously. This meant we needed to add it alongside the task list as a key feature.</p>
       </section>
@@ -378,6 +469,13 @@
         <p>We were able to partially develop the onboarding application on PowerApps. We ran out of time to fully build it, but the team is still developing it. Building this product also required a deeper understanding of how hiring managers and mentors traditionally approached onboarding, so we could build on their existing training experiences for new hires.</p>
       </section>
     </div>
+
+    <nav class="next-project" aria-label="Next project">
+      <a href="iconnected.html">
+        <span><small>Next project: iConnectED</small><b>Learning through the messaging apps people already use</b></span>
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
   </main>
 
   <script>
@@ -408,5 +506,7 @@
     select(location.hash === '#onboarding' ? 'onboarding' : 'esq', false);
   </script>
   <script src="about.js"></script>
+  <script src="lightbox.js"></script>
+  <script src="case-study.js"></script>
 </body>
 </html>

@@ -13,6 +13,10 @@
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="submittal-demo.css">
   <link rel="stylesheet" href="about.css">
+  <script>
+    // Draft view (placeholders visible) on localhost or with ?draft; see case-study.css
+    if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]draft\b/.test(location.search)) document.documentElement.classList.add('draft');
+  </script>
 </head>
 <body class="plain">
   <header class="nav-wrap">
@@ -42,6 +46,16 @@
     <section class="cs-hero">
       <p class="eyebrow">Mobcoder x GovGig · Lead Product Designer</p>
       <h1>A digital war chest for contractors with high demand workloads</h1>
+    </section>
+
+    <section class="facts" aria-label="Project facts">
+      <dl>
+        <div data-block><dt>Role</dt><dd>Lead Product Designer</dd></div>
+        <div data-block><dt>Timeline</dt><dd>Jan 2025 – Present</dd></div>
+        <div data-block><dt>Team</dt><dd>Led 2 designers</dd></div>
+        <div data-block><dt>Platform</dt><dd>Web app</dd></div>
+        <div data-block><dt>Status</dt><dd>Seed stage</dd></div>
+      </dl>
     </section>
 
     <section class="ticker" aria-label="GovGig screens">
@@ -87,6 +101,28 @@
       </ol>
     </section>
 
+    <div data-block>
+      <section class="cs-text">
+        <h2>What I was responsible for</h2>
+      </section>
+      <section class="owned" aria-label="Responsibilities">
+        <div>
+          <h3>I owned</h3>
+          <ul>
+            <li><span class="tbd">[e.g. product vision and the design system]</span></li>
+            <li><span class="tbd">[e.g. the Submittal Register, start to finish]</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Shared with the team</h3>
+          <ul>
+            <li><span class="tbd">[What your 2 designers led]</span></li>
+            <li><span class="tbd">[What the PM, founders or engineers decided]</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
     <!-- ============ ACTION: process ============ -->
     <section class="cs-text">
       <p class="eyebrow">Action</p>
@@ -96,7 +132,7 @@
       <div class="info-card">
         <span class="step-num">01</span>
         <h3>Listen</h3>
-        <p>Workshops with <span class="tbd">[who: e.g. PMs, contracting officers]</span>.</p>
+        <p data-block>Workshops with <span class="tbd">[who: e.g. PMs, contracting officers]</span>.</p>
       </div>
       <div class="info-card">
         <span class="step-num">02</span>
@@ -106,7 +142,7 @@
       <div class="info-card">
         <span class="step-num">03</span>
         <h3>Prototype</h3>
-        <p>AI-powered prototypes in front of users in <span class="tbd">[X days]</span>.</p>
+        <p data-block>AI-powered prototypes in front of users in <span class="tbd">[X days]</span>.</p>
       </div>
       <div class="info-card">
         <span class="step-num">04</span>
@@ -201,6 +237,23 @@
       </figure>
     </section>
 
+    <div data-block>
+      <section class="cs-text">
+        <h2>The calls behind the redesign</h2>
+      </section>
+      <section class="decisions" aria-label="Key decisions">
+        <article class="decision">
+          <h3>Submittal Register: the hardest decision</h3>
+          <dl>
+            <div data-block><dt>What we saw</dt><dd><span class="tbd">[What users struggled with in the old register]</span></dd></div>
+            <div data-block><dt>What I tried</dt><dd><span class="tbd">[The layouts you compared]</span></dd></div>
+            <div data-block><dt>What I chose</dt><dd><span class="tbd">[The call, and why]</span></dd></div>
+            <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What you gave up]</span></dd></div>
+          </dl>
+        </article>
+      </section>
+    </div>
+
     <!-- ============ ACTION: AI ============ -->
     <section class="cs-text">
       <p class="eyebrow">Designing with AI</p>
@@ -236,14 +289,14 @@
       <h2>The impact so far</h2>
       <p>Seed stage, gaining users month over month.</p>
     </section>
-    <section class="stats" aria-label="Key results">
+    <section class="stats" data-block aria-label="Key results">
       <!-- PLACEHOLDERS: replace each value and label with real numbers -->
       <div class="stat"><b><span class="tbd">[XX]</span></b><span>active companies</span></div>
       <div class="stat"><b><span class="tbd">[XX%]</span></b><span>monthly user growth</span></div>
       <div class="stat"><b><span class="tbd">[XX%]</span></b><span>faster submittal reviews</span></div>
       <div class="stat"><b><span class="tbd">[X]</span></b><span>modules shipped</span></div>
     </section>
-    <section class="quote">
+    <section class="quote" data-block>
       <blockquote>
         <p><span class="tbd">[A quote from a contractor or stakeholder about GovGig]</span></p>
         <footer><span class="tbd">[Name, role, company]</span></footer>
@@ -255,13 +308,23 @@
       <p class="eyebrow">Reflection</p>
       <h2>What I learned</h2>
       <p>Familiar beats novel for experts: trust first, new features second.</p>
-      <p><span class="tbd">[One lesson from leading a team of 2]</span></p>
-      <h3>What's next</h3>
-      <p><span class="tbd">[What you'd design or measure next]</span></p>
+      <p data-block><span class="tbd">[One lesson from leading a team of 2]</span></p>
+      <div data-block>
+        <h3>What's next</h3>
+        <p><span class="tbd">[What you'd design or measure next]</span></p>
+      </div>
     </section>
+
+    <nav class="next-project" aria-label="Next project">
+      <a href="akari.html">
+        <span><small>Next project: Akari</small><b>From peer-reviewed research to a ready-to-post script</b></span>
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
   </main>
 
   <script src="about.js"></script>
+  <script src="case-study.js"></script>
   <script src="lightbox.js"></script>
   <script src="submittal-demo-icons.js"></script>
   <script src="submittal-demo.js"></script>
