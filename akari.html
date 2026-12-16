@@ -50,9 +50,8 @@
     <section class="cs-hero">
       <p class="eyebrow">Akari · Science to People</p>
       <h1>From peer-reviewed research to a ready-to-post script, on one screen</h1>
-      <p class="lead">Akari is an AI idea studio for science, health and wellness creators. Ask a question, get an answer with its sources, and turn it into a script, caption or chart.</p>
+      <p class="lead">An AI idea studio for science, health and wellness creators.</p>
     </section>
-
     <section class="facts" aria-label="Project facts">
       <dl>
         <div data-block><dt>Role</dt><dd><span class="tbd">[Your title on Akari]</span></dd></div>
@@ -63,204 +62,186 @@
         <div data-block><dt>Status</dt><dd>Closed beta</dd></div>
       </dl>
     </section>
-
-    <section class="cs-summary" aria-label="Quick summary">
-      <div class="cs-summary-head">
-        <span>Quick-summary</span>
-        <span class="muted">30-sec read</span>
+    <!-- data-focus = left, top and width of the area to zoom to, in % of the screenshot -->
+    <section class="walk walk--wide" aria-label="How Akari turns a question into content">
+      <div class="walk-steps" role="tablist" aria-label="Steps">
+        <button type="button" role="tab" id="walk-1" aria-controls="walk-view" data-img="0" data-focus="0 0 100"><b>Ask a question</b><span>Research on the left, studio on the right.</span></button>
+        <button type="button" role="tab" id="walk-2" aria-controls="walk-view" data-img="0" data-focus="0 20 38"><b>Get a sourced answer</b><span>Claims carry numbered citations.</span></button>
+        <button type="button" role="tab" id="walk-3" aria-controls="walk-view" data-img="0" data-focus="31 17 69"><b>Turn it into a script</b><span>Rephrase, shorten or fact-check any line.</span></button>
+        <button type="button" role="tab" id="walk-4" aria-controls="walk-view" data-img="1" data-focus="31 17 69"><b>Or into a chart</b><span>Styled with the creator’s brand.</span></button>
       </div>
-      <dl>
-        <div data-block><dt>The Issue</dt><dd>Creators need to post fast, but checking health claims against real research is slow.</dd></div>
-        <div data-block><dt>My Job</dt><dd><span class="tbd">[What you personally drove, in one sentence]</span></dd></div>
-        <div data-block><dt>My deliverables</dt><dd><span class="tbd">[Confirm: usability testing, prototypes, design system, build QA]</span></dd></div>
-        <div data-block><dt>Results</dt><dd>A working product in closed beta, with a waitlist open to creators.</dd></div>
-      </dl>
-    </section>
-    </div>
-
-    <div class="part" id="solution" data-label="Final product">
-    <section class="cs-text">
-      <h2>Research on the left, studio on the right</h2>
-      <p>Every screen below keeps the sourced answer in view while the creator works.</p>
-    </section>
-
-    <section class="tour" aria-label="Akari product tour">
-      <div class="tour-tabs" role="tablist" aria-label="Akari product tour">
-        <button type="button" role="tab" id="tour-tab-1" aria-controls="tour-1">Content Studio</button>
-        <button type="button" role="tab" id="tour-tab-2" aria-controls="tour-2">Design Studio</button>
-        <button type="button" role="tab" id="tour-tab-3" aria-controls="tour-3">Canvas</button>
+      <div class="walk-view" id="walk-view" role="tabpanel" aria-labelledby="walk-1">
+        <img src="assets/akari/content-studio.jpg" width="2200" height="1564" alt="Content Studio: a cited answer beside an editable video script with an AI menu">
+        <img src="assets/akari/design-studio.jpg" width="2200" height="1564" alt="Design Studio: a generated line chart with style controls" hidden>
+        <button type="button" class="walk-toggle" aria-label="Pause walkthrough"></button>
       </div>
-      <figure role="tabpanel" id="tour-1" aria-labelledby="tour-tab-1">
-        <button type="button" class="zoom" data-full="assets/akari/content-studio.jpg" aria-label="Enlarge: Content Studio"><img src="assets/akari/content-studio.jpg" alt="Akari Content Studio: a cited answer beside an editable video script, with an AI menu offering Re-Phrase, Shorten and Elaborate"></button>
-        <figcaption>Scripts arrive with timestamps. Select any line to rephrase, shorten or elaborate it, or to fact-check it.</figcaption>
-      </figure>
-      <figure role="tabpanel" id="tour-2" aria-labelledby="tour-tab-2">
-        <button type="button" class="zoom" data-full="assets/akari/design-studio.jpg" aria-label="Enlarge: Design Studio"><img src="assets/akari/design-studio.jpg" alt="Akari Design Studio: a generated line chart with controls for colour, title position and scale"></button>
-        <figcaption>Charts are generated from the same conversation, then styled with the creator’s saved brand identity.</figcaption>
-      </figure>
-      <figure role="tabpanel" id="tour-3" aria-labelledby="tour-tab-3">
-        <button type="button" class="zoom" data-full="assets/akari/studio-overview.jpg" aria-label="Enlarge: Canvas"><img src="assets/akari/studio-overview.jpg" alt="Akari canvas zoomed out to show several pieces of content at once"></button>
-        <figcaption>Zoom out to see every script, caption and visual for a topic together.</figcaption>
-      </figure>
     </section>
     </div>
 
     <div class="part" id="problem" data-label="Problem">
     <section class="cs-text">
       <h2>Fast content and careful science pull against each other</h2>
-      <p>Science to People, the nonprofit behind Akari, builds tools that help communicators find and verify evidence. It <a href="https://www.sciencetopeople.org/" target="_blank" rel="noopener">cites NIH figures</a> that up to 87% of health-related social posts contain inaccurate information.</p>
-      <p>Akari’s creators had to find a study, check it, and rewrite it for each channel. The product had to make the accurate route the quick one.</p>
     </section>
-
-    <section class="cs-text" data-block>
-      <h2>Who we designed for</h2>
-      <p><span class="tbd">[Who the creators were, how you reached them, and a quote or habit that stuck with you]</span></p>
+    <section class="bigstat">
+      <b><small>Up to</small>87%</b>
+      <p>of health-related social posts contain inaccurate information, according to <a href="https://www.sciencetopeople.org/" target="_blank" rel="noopener">NIH figures cited by Science to People</a>. Akari had to make the accurate route the quick one.</p>
     </section>
+    <section class="cs-text" data-block><h2>Who we designed for</h2><p><span class="tbd">[Who the creators were, how you reached them, and a quote or habit that stuck with you]</span></p></section>
     </div>
 
     <div class="part" id="role" data-label="My role" data-block>
-    <div data-block>
       <section class="cs-text">
         <h2>What I was responsible for</h2>
       </section>
       <section class="owned" aria-label="Responsibilities">
-        <div>
-          <h3>I owned</h3>
-          <ul>
-            <li><span class="tbd">[e.g. the studio workspace and its components]</span></li>
-            <li><span class="tbd">[e.g. the design audit of the build]</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Shared with the team</h3>
-          <ul>
-            <li><span class="tbd">[Who planned and ran the usability tests]</span></li>
-            <li><span class="tbd">[What engineering, the PM or the client decided]</span></li>
-          </ul>
-        </div>
+        <div><h3>I owned</h3><ul><li><span class="tbd">[e.g. the studio workspace and its components]</span></li><li><span class="tbd">[e.g. the design audit of the build]</span></li></ul></div>
+        <div><h3>Shared with the team</h3><ul><li><span class="tbd">[Who planned and ran the usability tests]</span></li><li><span class="tbd">[What engineering, the PM or the client decided]</span></li></ul></div>
       </section>
     </div>
-    </div>
 
-    <div class="part" id="research" data-label="Research">
+    <div class="part" id="research" data-label="User testing">
     <section class="cs-text">
       <h2>Two directions, tested with users</h2>
-      <p>Usability testing in Maze began in March 2025. Direction A gave creation its own page. Direction B put the chat and the studio side by side.</p>
-      <p data-block><span class="tbd">[How many people took part in each test, and how you recruited them]</span></p>
+      <p>We put both in front of people in Maze, starting in March 2025.</p>
     </section>
-
-    <section class="features pair">
-      <figure class="feature">
-        <button type="button" class="zoom" data-full="assets/akari/test-a.jpg" aria-label="Enlarge: Heatmap of Direction A, a separate creator studio"><img src="assets/akari/test-a.jpg" alt="Heatmap of Direction A, a separate creator studio"></button>
-        <figcaption><strong>A: separate studio.</strong> People liked how quickly it generated content, but couldn’t tell what the plus, star and “swirly” icons did.</figcaption>
+    <section class="cs-text" data-block style="margin-top:0"><p><span class="tbd">[How many people took part in each test, and how you recruited them]</span></p></section>
+    <section class="bento bento--natural">
+      <figure>
+        <button type="button" class="zoom" data-full="assets/akari/test-a.jpg" aria-label="Enlarge: Heatmap of Direction A, a separate creator studio"><img src="assets/akari/test-a.jpg" alt="Heatmap of Direction A, a separate creator studio" loading="lazy"></button>
+        <figcaption><b>A: separate studio.</b> Quick to generate, but people couldn’t tell what the icons did.</figcaption>
       </figure>
-      <figure class="feature">
-        <button type="button" class="zoom" data-full="assets/akari/test-b-split.jpg" aria-label="Enlarge: Heatmap of Direction B, with chat and studio side by side"><img src="assets/akari/test-b-split.jpg" alt="Heatmap of Direction B, with chat and studio side by side"></button>
-        <figcaption><strong>B: side by side.</strong> People said having everything in one place was easier, but mixed up “Edit in Studio” and “Create”.</figcaption>
-      </figure>
-    </section>
-    </div>
-
-    <div class="part" id="decisions" data-label="Decisions">
-    <section class="cs-text">
-      <h2>From findings to the final design</h2>
-    </section>
-
-    <section class="decisions" aria-label="Key decisions">
-      <article class="decision">
-        <h3>Keep research and creation on one screen</h3>
-        <dl>
-          <div data-block><dt>What we saw</dt><dd>In B, people didn’t have to move between sections to finish a task.</dd></div>
-          <div data-block><dt>What changed</dt><dd>The answer stays on the left while the studio opens on the right. Either side can be minimized.</dd></div>
-          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What the split view cost: space, small screens, complexity]</span></dd></div>
-        </dl>
-      </article>
-      <article class="decision">
-        <h3>Name each space after its job</h3>
-        <dl>
-          <div data-block><dt>What we saw</dt><dd>“Edit in Studio” and “Create” sounded like the same thing.</dd></div>
-          <div data-block><dt>What changed</dt><dd>Two named, colour-coded spaces: a blue Content Studio for words and a pink Design Studio for visuals.</dd></div>
-          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[Why two studios and not one, and what you ruled out]</span></dd></div>
-        </dl>
-      </article>
-      <article class="decision">
-        <h3>Put sources next to the claim</h3>
-        <dl>
-          <div data-block><dt>What we saw</dt><dd>People tended to skip the sources in A. In B, they noticed citations placed directly below the answer.</dd></div>
-          <div data-block><dt>What changed</dt><dd>Numbered citations sit inside the answer, and any line of a script can be fact-checked.</dd></div>
-          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[e.g. more visual noise in the answer]</span></dd></div>
-        </dl>
-      </article>
-      <article class="decision">
-        <h3>Stop hiding the charts</h3>
-        <dl>
-          <div data-block><dt>What we saw</dt><dd>Graphs were nested several steps deep, and people wanted them from the main workspace.</dd></div>
-          <div data-block><dt>What changed</dt><dd>“Create Figures” is the first button in the Design Studio.</dd></div>
-          <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What moved down the list to make room]</span></dd></div>
-        </dl>
-      </article>
-    </section>
-    </div>
-
-    <div class="part" id="iteration" data-label="Iteration">
-    <section class="cs-text">
-      <h2>Where it started, and what was built</h2>
-      <p>The product began as VeriSci.AI. Akari gave creators their own brand and a simpler starting point: one question, “what do you want to create today?”</p>
-    </section>
-
-    <section class="features pair">
-      <figure class="feature">
-        <button type="button" class="zoom" data-full="assets/akari/before-home.jpg" aria-label="Enlarge: Earlier VeriSci.AI home page"><img src="assets/akari/before-home.jpg" alt="Earlier VeriSci.AI home page"></button>
-        <figcaption><strong>Earlier:</strong> a welcome page with four routes and tabs of suggested questions.</figcaption>
-      </figure>
-      <figure class="feature">
-        <button type="button" class="zoom" data-full="assets/akari/built-home.jpg" aria-label="Enlarge: Akari home page as built"><img src="assets/akari/built-home.jpg" alt="Akari home page as built"></button>
-        <figcaption><strong>Built:</strong> one prompt box first, with shortcuts and trending topics below.</figcaption>
+      <figure>
+        <button type="button" class="zoom" data-full="assets/akari/test-b-split.jpg" aria-label="Enlarge: Heatmap of Direction B, with chat and studio side by side"><img src="assets/akari/test-b-split.jpg" alt="Heatmap of Direction B, with chat and studio side by side" loading="lazy"></button>
+        <figcaption><b>B: side by side.</b> Easier with everything in one place, but the button names were confusing.</figcaption>
       </figure>
     </section>
     </div>
 
-    <div class="part" id="design-qa" data-label="Design QA">
-    <section class="cs-text">
-      <h2>Closing the gap between design and build</h2>
-      <p>Once the product was coded, seven areas were audited against Figma: studio, library, analytics, topics, vibes, history and settings. Notes ranged from a wrong button blue (#3B82F6 in the build, #0275DE in the design) to menus that were cut off.</p>
+    <div class="part" id="one-screen" data-label="One screen">
+    <section class="call">
+      <p class="call-num">Decision 1</p>
+      <h2>Keep research and creation together</h2>
+      <dl>
+        <div data-block><dt>What we saw</dt><dd>In B, people didn’t have to move between sections to finish a task.</dd></div>
+        <div data-block><dt>What changed</dt><dd>The answer stays on the left while the studio opens on the right. Either side can be minimized.</dd></div>
+        <div data-block><dt>The trade-off</dt><dd><span class="tbd">[What the split view cost: space, small screens, complexity]</span></dd></div>
+      </dl>
     </section>
+    <figure class="ba" style="--at: 50%">
+      <div class="ba-frame">
+        <img src="assets/akari/content-studio.jpg" width="2200" height="1564" alt="After: the final Content Studio">
+        <img class="ba-before" src="assets/akari/test-b-split.jpg" alt="Before: Direction B as tested, with click heatmap">
+        <span class="ba-tag ba-tag--before" aria-hidden="true">Tested</span>
+        <span class="ba-tag ba-tag--after" aria-hidden="true">Final</span>
+        <span class="ba-handle" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the tested version with the final design">
+      </div>
+      <figcaption>Drag to compare the version we tested with the final design</figcaption>
+    </figure>
+    </div>
 
-    <section class="features pair">
-      <figure class="feature">
-        <button type="button" class="zoom" data-full="assets/akari/built-vibes.jpg" aria-label="Enlarge: Akari Vibes page as built"><img src="assets/akari/built-vibes.jpg" alt="Akari Vibes page as built"></button>
-        <figcaption><strong>Vibes</strong> save a creator’s tone, audience and brand for reuse.</figcaption>
+    <div class="part" id="two-studios" data-label="Two studios">
+    <section class="call">
+      <p class="call-num">Decision 2</p>
+      <h2>Name each space after its job</h2>
+      <dl>
+        <div data-block><dt>What we saw</dt><dd>“Edit in Studio” and “Create” sounded like the same thing, and charts were buried several steps deep.</dd></div>
+        <div data-block><dt>What changed</dt><dd>A blue studio for words and a pink one for visuals, where “Create Figures” is the first button.</dd></div>
+        <div data-block><dt>The trade-off</dt><dd><span class="tbd">[Why two studios and not one, and what you ruled out]</span></dd></div>
+      </dl>
+    </section>
+    <section class="bento bento--studio">
+      <figure>
+        <button type="button" class="zoom" data-full="assets/akari/content-studio.jpg" aria-label="Enlarge: Content Studio with a blue header and an editable script"><img src="assets/akari/content-studio.jpg" alt="Content Studio with a blue header and an editable script" loading="lazy"></button>
+        <figcaption>Content Studio, for words</figcaption>
       </figure>
-      <figure class="feature">
-        <button type="button" class="zoom" data-full="assets/akari/built-analytics.jpg" aria-label="Enlarge: Akari analytics page as built"><img src="assets/akari/built-analytics.jpg" alt="Akari analytics page as built"></button>
-        <figcaption><strong>Analytics</strong> suggest what to make next from past topics.</figcaption>
+      <figure>
+        <button type="button" class="zoom" data-full="assets/akari/design-studio.jpg" aria-label="Enlarge: Design Studio with a pink header and Create Figures as the first button"><img src="assets/akari/design-studio.jpg" alt="Design Studio with a pink header and Create Figures as the first button" loading="lazy"></button>
+        <figcaption>Design Studio, for visuals</figcaption>
+      </figure>
+    </section>
+    </div>
+
+    <div class="part" id="sources" data-label="Visible sources">
+    <section class="call">
+      <p class="call-num">Decision 3</p>
+      <h2>Put sources next to the claim</h2>
+      <dl>
+        <div data-block><dt>What we saw</dt><dd>People skipped the sources in A. In B, they noticed the ones placed directly below the answer.</dd></div>
+        <div data-block><dt>What changed</dt><dd>Numbered citations sit inside the answer, and any line of a script can be fact-checked.</dd></div>
+        <div data-block><dt>The trade-off</dt><dd><span class="tbd">[e.g. more visual noise in the answer]</span></dd></div>
+      </dl>
+    </section>
+    <section class="bento bento--natural">
+      <figure>
+        <button type="button" class="zoom" data-full="assets/akari/test-b-chat.jpg" aria-label="Enlarge: Heatmap showing attention on the sources below the answer"><img src="assets/akari/crop-sources-tested.jpg" alt="Heatmap showing attention on the sources below the answer" loading="lazy"></button>
+        <figcaption>Tested: attention landed on the sources</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="zoom" data-full="assets/akari/content-studio.jpg" aria-label="Enlarge: Final answer with numbered citations in the text"><img src="assets/akari/crop-sources-final.jpg" alt="Final answer with numbered citations in the text" loading="lazy"></button>
+        <figcaption>Final: citations sit with the claim</figcaption>
+      </figure>
+    </section>
+    </div>
+
+    <div class="part" id="ai-process" data-label="How I used AI" data-block>
+    <section class="cs-text">
+      <h2>From prompt to shipped screen</h2>
+      <p><span class="tbd">[One feature you prototyped with AI, and the tools you used]</span></p>
+    </section>
+    <section class="strip" aria-label="AI workflow">
+      <figure><div class="ph"><span>Image</span><strong>Your brief or prompt</strong></div><figcaption><b>Asked</b> <span class="tbd">[What you asked for]</span></figcaption></figure>
+      <figure><div class="ph"><span>Image</span><strong>Versions the AI made</strong></div><figcaption><b>Generated</b> <span class="tbd">[How many, how fast]</span></figcaption></figure>
+      <figure><div class="ph"><span>Image</span><strong>One you turned down</strong></div><figcaption><b>Rejected</b> <span class="tbd">[What was wrong with it]</span></figcaption></figure>
+      <figure><div class="ph"><span>Image</span><strong>The final screen</strong></div><figcaption><b>Shipped</b> <span class="tbd">[What you changed by hand]</span></figcaption></figure>
+    </section>
+    </div>
+
+    <div class="part" id="built" data-label="What was built">
+    <section class="cs-text">
+      <h2>From VeriSci.AI to Akari</h2>
+      <p>A new brand, and a simpler start: one question instead of four routes.</p>
+    </section>
+    <figure class="ba" style="--at: 50%">
+      <div class="ba-frame">
+        <img src="assets/akari/built-home.jpg" width="1800" height="1243" alt="After: the Akari home page as built, with one prompt box">
+        <img class="ba-before" src="assets/akari/before-home.jpg" alt="Before: the VeriSci.AI welcome page with four routes">
+        <span class="ba-tag ba-tag--before" aria-hidden="true">Earlier</span>
+        <span class="ba-tag ba-tag--after" aria-hidden="true">Built</span>
+        <span class="ba-handle" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the earlier home page with the built one">
+      </div>
+      <figcaption>Drag to compare the earlier home page with the one that was built</figcaption>
+    </figure>
+    <section class="bento bento--natural">
+      <figure>
+        <button type="button" class="zoom" data-full="assets/akari/built-vibes.jpg" aria-label="Enlarge: Akari Vibes page as built"><img src="assets/akari/built-vibes.jpg" alt="Akari Vibes page as built" loading="lazy"></button>
+        <figcaption>Vibes save a creator’s tone, audience and brand</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="zoom" data-full="assets/akari/built-analytics.jpg" aria-label="Enlarge: Akari analytics page as built"><img src="assets/akari/built-analytics.jpg" alt="Akari analytics page as built" loading="lazy"></button>
+        <figcaption>Analytics suggest what to make next</figcaption>
       </figure>
     </section>
     </div>
 
     <div class="part" id="results" data-label="Results">
-    <section class="cs-text">
-      <h2>In closed beta</h2>
-      <p>Akari is live with a limited group, and <a href="https://www.tryakari.com/" target="_blank" rel="noopener">creators can join the waitlist</a>.</p>
+    <section class="outcome">
+      <div><h2>Where it stands</h2><p>In closed beta, with <a href="https://www.tryakari.com/" target="_blank" rel="noopener">a waitlist open to creators</a>.</p></div>
+      <div data-block><h2>What I learned</h2><p><span class="tbd">[One lesson about designing AI tools people can trust]</span></p></div>
     </section>
-
-    <div data-block>
-      <section class="stats" aria-label="Key results">
-        <div class="stat"><b><span class="tbd">[XX]</span></b><span>creators in the beta</span></div>
-        <div class="stat"><b><span class="tbd">[XX]</span></b><span>on the waitlist</span></div>
-        <div class="stat"><b><span class="tbd">[XX%]</span></b><span>finished the key task after the redesign</span></div>
-        <div class="stat"><b><span class="tbd">[X]</span></b><span>pieces of content created</span></div>
-      </section>
-      <section class="cs-text" style="margin-top:24px"><p><span class="tbd">[How and when these were measured. Delete any tile you can’t back up]</span></p></section>
-    </div>
-    </div>
-
-    <div class="part" id="reflection" data-label="Reflection" data-block>
-    <section class="cs-text" data-block>
-      <h2>What I learned</h2>
-      <p><span class="tbd">[One lesson about designing AI tools people can trust]</span></p>
-      <p><span class="tbd">[What you would test or change next]</span></p>
+    <section class="stats" data-block aria-label="Key results">
+      <div class="stat"><b><span class="tbd">[XX]</span></b><span>creators in the beta</span></div>
+      <div class="stat"><b><span class="tbd">[XX]</span></b><span>on the waitlist</span></div>
+      <div class="stat"><b><span class="tbd">[XX%]</span></b><span>finished the key task after the redesign</span></div>
     </section>
+    <details class="more-detail">
+      <summary>More on design QA</summary>
+      <dl>
+        <div><dt>What was checked</dt><dd>Seven areas against Figma: studio, library, analytics, topics, vibes, history and settings.</dd></div>
+        <div><dt>What it caught</dt><dd>From a wrong button blue (#3B82F6 built, #0275DE designed) to menus that were cut off.</dd></div>
+      </dl>
+    </details>
     </div>
 
     <nav class="next-project" aria-label="Next project">
