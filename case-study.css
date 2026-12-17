@@ -985,3 +985,18 @@ html:not(.draft) .note { display: none !important; }
   .stage-row--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .device { border-radius: 16px; }
 }
+
+/* Numbered principles: text on the left, the screen that shows it on the right */
+.principles { display: grid; gap: 40px; max-width: 1080px; margin: 32px auto 0; padding: 0 24px; list-style: none; counter-reset: principle; }
+@media (min-width: 1000px) { .split .principles { margin-left: 0; margin-right: 0; padding: 0; } }
+.principles li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center; padding-top: 40px; border-top: 1px solid var(--line); counter-increment: principle; }
+.principles li > div:first-child::before { content: counter(principle); display: block; margin-bottom: 8px; font-family: "Space Grotesk", sans-serif; font-size: 18px; font-weight: 700; color: var(--muted); }
+.principles h3 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 24px; line-height: 1.25; color: var(--navy); }
+.principles p { margin: 8px 0 0; font-size: 18px; line-height: 1.45; }
+.principles button.zoom { height: auto; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.principles img { display: block; width: 100%; height: auto; aspect-ratio: 7 / 5; object-fit: cover; }
+@media (max-width: 809px) {
+  .principles { gap: 32px; }
+  .principles li { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 32px; }
+  .principles h3 { font-size: 21px; }
+}
