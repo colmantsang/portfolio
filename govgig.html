@@ -190,23 +190,29 @@
     <section class="cs-text">
       <h2>AI does the first pass. A person makes the call.</h2>
     </section>
-    <!-- data-focus = left, top and width of the area to zoom to, in % of the screenshot -->
-    <!-- Step 4 uses a stand-in (cancel a running analysis): swap ai-run.jpg for a usage or parent-level controls screen -->
-    <section class="walk" aria-label="Four principles for designing with AI">
-      <div class="walk-steps" role="tablist" aria-label="Principles">
-        <button type="button" role="tab" id="walk-1" aria-controls="walk-view" data-img="0" data-focus="24 12 52"><b>Set guardrails first</b><span>Rough guidelines tell AI what not to do.</span></button>
-        <button type="button" role="tab" id="walk-2" aria-controls="walk-view" data-img="1" data-focus="72.2 41.2 27.8"><b>Show that AI is thinking</b><span>Loading states show users what it’s doing, and the context behind it.</span></button>
-        <button type="button" role="tab" id="walk-3" aria-controls="walk-view" data-img="2" data-focus="72.2 51.4 27.8"><b>Let users drive what comes next</b><span>Each decision they make steers what AI responds with.</span></button>
-        <button type="button" role="tab" id="walk-4" aria-controls="walk-view" data-img="3" data-focus="72.2 53.2 27.8"><b>Keep users in control</b><span>Usage and parent-level controls let people decide how AI is used.</span></button>
-      </div>
-      <div class="walk-view" id="walk-view" role="tabpanel" aria-labelledby="walk-1">
-        <img src="assets/govgig/ai-guard.jpg" width="2880" height="2048" alt="Compliance report: AI runs four set checks and states that it does not replace review by the Designer of Record or Contracting Officer">
-        <img src="assets/govgig/ai-think.jpg" width="4320" height="3072" alt="AI drafting a request for information, ticking off each step as it reads the item, finds comments and checks for a match" hidden>
-        <img src="assets/govgig/ai-choose.jpg" width="4320" height="3072" alt="AI asks if it has the correct specification, with four replies: begin analysis, re-upload, choose another item or cancel" hidden>
-        <img src="assets/govgig/ai-run.jpg" width="4320" height="3072" alt="AI analysis in progress, with a Cancel button and a note that it can keep running in the background" hidden>
-        <button type="button" class="walk-toggle" aria-label="Pause walkthrough"></button>
-      </div>
-    </section>
+    <!-- Card 4 uses a stand-in (cancel a running analysis): swap ai-run.jpg for a usage or parent-level controls screen -->
+    <ul class="idea-cards">
+      <li>
+        <button type="button" class="zoom" data-full="assets/govgig/ai-guard.jpg" aria-label="Enlarge: Set guardrails first"><img src="assets/govgig/page/ai-guard.jpg" width="1200" height="730" alt="Compliance report: AI runs four set checks and states that it does not replace review by the Designer of Record or Contracting Officer" loading="lazy"></button>
+        <h3>Set guardrails first</h3>
+        <p>Rough guidelines tell AI what not to do.</p>
+      </li>
+      <li>
+        <button type="button" class="zoom" data-full="assets/govgig/ai-think.jpg" aria-label="Enlarge: Show that AI is thinking"><img src="assets/govgig/page/ai-think.jpg" width="1200" height="838" alt="AI drafting a request for information, ticking off each step as it reads the item, finds comments and checks for a match" loading="lazy"></button>
+        <h3>Show that AI is thinking</h3>
+        <p>Loading states show users what it’s doing, and the context behind it.</p>
+      </li>
+      <li>
+        <button type="button" class="zoom" data-full="assets/govgig/ai-choose.jpg" aria-label="Enlarge: Let users drive what comes next"><img src="assets/govgig/page/ai-choose.jpg" width="1200" height="936" alt="AI asks if it has the correct specification, with four replies: begin analysis, re-upload, choose another item or cancel" loading="lazy"></button>
+        <h3>Let users drive what comes next</h3>
+        <p>Each decision they make steers what AI responds with.</p>
+      </li>
+      <li>
+        <button type="button" class="zoom" data-full="assets/govgig/ai-run.jpg" aria-label="Enlarge: Keep users in control"><img src="assets/govgig/page/ai-run.jpg" width="1200" height="1128" alt="AI analysis in progress, with a Cancel button and a note that it can keep running in the background" loading="lazy"></button>
+        <h3>Keep users in control</h3>
+        <p>Usage and parent-level controls let people decide how AI is used.</p>
+      </li>
+    </ul>
     </div>
 
     <!-- ============ AI IN MY PROCESS (hidden on the live site until filled in) ============ -->
