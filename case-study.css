@@ -858,6 +858,9 @@ html:not(.draft) .note { display: none !important; }
 .bento-wide img { aspect-ratio: 16 / 9; }
 .bento--pair img { aspect-ratio: 5 / 4; }
 .bento-natural img { aspect-ratio: auto; }
+.bento--tool { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.bento--tool img { aspect-ratio: auto; }
+@media (max-width: 640px) { .bento--tool { grid-template-columns: 1fr; } }
 
 /* Walkthrough: steps on the left, the matching part of the screen zoomed in on the right */
 .walk { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 1080px; margin: 32px auto 0; padding: 0 24px; }
