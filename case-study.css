@@ -860,6 +860,8 @@ html:not(.draft) .note { display: none !important; }
 .bento-natural img { aspect-ratio: auto; }
 .bento--tool { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 .bento--tool img { aspect-ratio: auto; }
+.bento--versions { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1180px; }
+@media (max-width: 1000px) { .bento--versions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .bento--tool { grid-template-columns: 1fr; } }
 
 /* Walkthrough: steps on the left, the matching part of the screen zoomed in on the right */
