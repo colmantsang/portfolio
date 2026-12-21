@@ -65,3 +65,17 @@
   .demo-box > figure { padding: 14px; }
   .demo-box figcaption { font-size: 18px; }
 }
+
+/* Phones get a still of the list view instead: the live demo is too cramped to use there,
+   and it isn't loaded at all (see submittal-demo.js). */
+.demo-box .demo-still, .demo-box .demo-caption--phone { display: none; }
+.demo-still { width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.demo-still img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px #e0e0e0; }
+.demo-still:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 8px; }
+.demo-box .demo-caption--phone { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 16px; }
+.demo-hint { font-size: 15px; color: var(--muted); }
+@media (max-width: 699px) {
+  .demo-live, .demo-box .demo-caption--desktop { display: none; }
+  .demo-box .demo-still { display: block; }
+  .demo-box .demo-caption--phone { display: flex; }
+}

@@ -5,6 +5,13 @@
   const screen = live.querySelector('.demo-screen');
   const frame = live.querySelector('iframe');
 
+  // Phones see a still image instead (see submittal-demo.css), so the demo only loads on
+  // wider screens, and loads when a phone is turned or a window is widened past 700px.
+  const wide = matchMedia('(min-width: 700px)');
+  const load = () => { if (wide.matches && !frame.src) frame.src = frame.dataset.src; };
+  wide.addEventListener('change', load);
+  load();
+
   // Narrow boxes show the prototype's own mobile layout at full size. Wider ones show the
   // desktop layout, scaled down until there is room for it at 1280px.
   const fit = () => {
