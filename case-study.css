@@ -834,6 +834,8 @@ html:not(.draft) .note { display: none !important; }
 .call dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 40px; margin: 24px 0 0; }
 .call dt { font-size: 17px; font-weight: 700; line-height: 1.4; }
 .call dd { max-width: 46ch; margin: 4px 0 0; font-size: 18px; line-height: 1.45; }
+.call-story { max-width: 68ch; margin: 16px 0 0; font-size: 18px; line-height: 1.55; }
+.call h2 + .call-story { margin-top: 20px; }
 
 /* Before / after slider: a range input covers the pictures, --at is where the split sits */
 .ba { max-width: 1080px; margin: 32px auto 0; padding: 0 24px; }
