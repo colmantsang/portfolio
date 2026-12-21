@@ -588,25 +588,21 @@ html.lightbox-open { overflow: hidden; }
   .nav-links { gap: 12px; font-size: 15px; }
 }
 
-/* Footer: the 3D room on the left (loads only when asked), quiet links on the right */
+/* Footer: the 3D room fills the left side edge to edge and sits on the page bottom,
+   fading only into the links on the right. The scene loads only when asked. */
 .site-footer {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: center;
-  gap: 48px;
-  max-width: 1072px;
-  margin: 32px auto 0;
-  padding: 0 24px 48px;
+  align-items: stretch;
+  margin-top: 32px;
 }
 .footer-room {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 10 / 7;
-  border-radius: 24px;
+  height: clamp(380px, 42vw, 600px);
   background: #d1d1d1;
-  /* fades the scene's edges into the page */
-  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 70%, transparent 100%);
 }
 .footer-room img, .footer-room iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .footer-room img { object-fit: cover; transition: opacity 0.4s ease; }
@@ -633,7 +629,7 @@ html.lightbox-open { overflow: hidden; }
 .footer-room-play:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .footer-room-play:disabled { cursor: progress; transform: translateX(-50%); }
 
-.footer-side { justify-self: end; text-align: right; }
+.footer-side { align-self: center; justify-self: end; padding: 48px max(24px, calc((100vw - 1072px) / 2 + 24px)) 48px 24px; text-align: right; }
 .footer-name { margin: 0 0 16px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; color: var(--ink); }
 .footer-links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .footer-links a { font-size: 18px; color: var(--muted); transition: color 0.2s; }
@@ -642,8 +638,9 @@ html.lightbox-open { overflow: hidden; }
 .footer-note { margin: 24px 0 0; font-size: 14px; color: var(--muted); }
 
 @media (max-width: 760px) {
-  .site-footer { grid-template-columns: 1fr; gap: 32px; padding-bottom: 40px; }
-  .footer-side { justify-self: stretch; text-align: left; }
+  .site-footer { grid-template-columns: 1fr; }
+  .footer-side { order: -1; justify-self: stretch; padding: 0 24px 24px; text-align: left; }
+  .footer-room { height: clamp(300px, 80vw, 460px); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%); }
   .footer-links { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
   .footer-room-play { bottom: 10%; padding: 8px 14px; font-size: 15px; }
 }
