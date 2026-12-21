@@ -327,7 +327,7 @@ a { color: inherit; text-decoration: none; }
 .art--iconnected { background: #00711a; }
 .a-ic-cover { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Experience: wrapping pills */
+/* Experience: a list of rows, company on the left and role on the right */
 .experience h2, .events h2 {
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
@@ -337,8 +337,8 @@ a { color: inherit; text-decoration: none; }
   color: #000;
 }
 .experience h2 { padding: 0 16px; }
-.experience ul { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 80px; padding: 0; list-style: none; }
-.experience li { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 48px; background: #fff; }
+.experience ul { margin: 16px 0 80px; padding: 0; list-style: none; }
+.experience li { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
 .exp-logo { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
 .exp-logo img { display: block; }
 .exp-logo > img[width="40"] { width: 40px; height: 40px; }
@@ -346,16 +346,17 @@ a { color: inherit; text-decoration: none; }
 .exp-logo--mobcoder { overflow: hidden; }
 .exp-logo--mobcoder img { position: absolute; left: -32.41%; top: -32.41%; width: 164.81%; height: 164.81%; }
 .exp-logo--ifa img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 1.25px 6.25px rgba(0, 0, 0, 0.1); }
-.experience li p { margin: 0; font-size: 20px; line-height: 1.2; color: var(--ink); }
-.experience li b { display: block; font-weight: 700; }
-.experience li span { display: block; color: #757575; }
+.experience li p { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; min-width: 0; margin: 0; font-size: 20px; line-height: 1.3; color: var(--ink); }
+.experience li b { font-weight: 500; }
+.experience li span { color: #8a8a8a; text-align: right; }
 
-/* Hovering a pill shows a screenshot of that company's site, framed like the event photos.
-   photos.js drops it below the pill, or nudges it sideways, when there isn't room. */
+/* Hovering a row shows a screenshot of that company's site, framed like the event photos.
+   photos.js drops it below the row, or nudges it sideways, when there isn't room. */
 .exp-site { display: none; }
 @media (hover: hover) {
-  .experience li { position: relative; transition: border-color 0.2s; }
-  .experience li:hover { border-color: var(--gold); }
+  .experience li { position: relative; border-radius: 8px; transition: background-color 0.2s; }
+  .experience li:hover { background: var(--surface); }
+  .experience li:hover span { color: var(--ink); }
   .exp-site {
     position: absolute;
     z-index: 8;
@@ -572,9 +573,10 @@ html.lightbox-open { overflow: hidden; }
   .spec p { font-size: 18px; }
   .card, .art { border-radius: 12px; }
   .a-ontario-phone { border-radius: 8px; }
-  .experience ul { gap: 12px; margin-bottom: 64px; }
-  .experience li { gap: 12px; padding: 12px 18px 12px 14px; }
-  .experience li p { font-size: 17px; }
+  .experience ul { margin-bottom: 64px; }
+  .experience li { gap: 12px; padding: 12px 8px; }
+  .experience li p { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 17px; }
+  .experience li span { text-align: left; }
   .events-row { margin-top: 40px; }
   .events h2 { font-size: 22px; }
 }
