@@ -309,7 +309,7 @@ a { color: inherit; text-decoration: none; }
 
 .art--govgig { background: #253566; }
 .a-govgig-logo { left: 33.8%; top: 7.75%; width: 32.4%; height: auto; }
-.a-govgig-subreg { left: -6.4%; top: 27.12%; width: 100%; height: 72.88%; object-fit: cover; box-shadow: 0 1px 4px rgba(12, 12, 13, 0.1), 0 1px 4px rgba(12, 12, 13, 0.05); }
+.a-govgig-screen { left: 7.6%; top: 27.6%; width: 84.8%; height: 72.4%; object-fit: cover; object-position: top; }
 
 .art--akari { background: radial-gradient(closest-side, #ffdcf6, #badeff); }
 .a-akari-logo { left: calc(50% + 0.5px); top: 7.75%; width: 28.6%; height: 11.62%; transform: translateX(-50%); object-fit: cover; }
