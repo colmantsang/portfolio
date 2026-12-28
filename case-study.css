@@ -821,7 +821,7 @@ html:not(.draft) .note { display: none !important; }
 
 /* Findings as picture links to the decisions they led to */
 .needs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1080px; margin: 32px auto 0; padding: 0 24px; }
-.needs a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--navy); transition: border-color 0.2s; }
+.needs > * { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--navy); transition: border-color 0.2s; }
 .needs a:hover { border-color: var(--navy); }
 .needs a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .needs img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
@@ -912,7 +912,7 @@ html:not(.draft) .note { display: none !important; }
 }
 @media (max-width: 760px) {
   .needs { grid-template-columns: 1fr; gap: 14px; }
-  .needs a { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; }
+  .needs > * { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; }
   .needs img { height: 100%; min-height: 92px; aspect-ratio: auto; border: 0; border-right: 1px solid var(--line); }
   .needs b { padding: 14px 16px; font-size: 17px; }
   .call h2 { font-size: 26px; }
